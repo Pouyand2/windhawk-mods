@@ -3,12 +3,12 @@
 // @name            Clean Start Menu
 // @description     A Start menu with two columns like in Windows 7, made for Windows 11. With your own apps and folders, a search and six designs
 // @description:de-DE Ein Startmenü mit zwei Spalten wie in Windows 7, gemacht für Windows 11. Mit eigenen Apps und Ordnern, Suche und sechs Designs
-// @version         1.2.0
+// @version         1.3.0
 // @author          Pouyan
 // @github          https://github.com/Pouyand2
 // @include         explorer.exe
 // @architecture    x86-64
-// @compilerOptions -lole32 -luuid -lshlwapi -lgdi32 -ld2d1 -ldwrite -ldwmapi -lpowrprof -lwtsapi32 -lshcore -lruntimeobject
+// @compilerOptions -lole32 -luuid -lshlwapi -lgdi32 -ld2d1 -ldwrite -ldwmapi -lpowrprof -lwtsapi32 -lshcore -lruntimeobject -limm32
 // ==/WindhawkMod==
 
 // ==WindhawkModReadme==
@@ -28,15 +28,18 @@ There are six: Standard, Round, Split, Slim, Header and Grid. You can switch bet
 on the Settings tab.
 
 The menu opens on the left or in the middle, depending on the taskbar alignment you picked in
-Windows. It sits right at the taskbar. If you'd rather have a little space around it, like
-other Windows 11 flyouts, there's a setting for that too.
+Windows, or you choose the place yourself. It sits right at the taskbar. If you'd rather have a
+little space around it, like other Windows 11 flyouts, there's a setting for that too. If your
+taskbar is at the top, left or right, the menu opens there.
+
+If you have a lot of apps, you can switch to small icons, so the menu doesn't get so tall.
 
 ![Standard, Round, Split, Slim, Header and Grid](https://raw.githubusercontent.com/Pouyand2/clean-start-menu/main/images/designs.jpg)
 
 ## Backgrounds
 
 If there's a bright window behind the menu, the glass gets a bit darker so you can still
-read the text.
+read the text. If transparency effects are turned off in Windows, the background is a solid color.
 
 ![Acrylic, Blur, Liquid Glass, Aero, Clear and Solid](https://raw.githubusercontent.com/Pouyand2/clean-start-menu/main/images/backgrounds.jpg)
 
@@ -61,7 +64,7 @@ They're off by default and work with every design.
 * Glow: the menu lights up in the color of the app you're pointing at.
 * Light edge: a light follows your mouse along the edge of the menu.
 * Mono: app icons stay grey until you point at them.
-* Slide: the menu slides up from the taskbar when it opens.
+* Animation: the menu slides up from the taskbar or fades in, and goes back the same way when it closes.
 
 ## Changing what's in the menu
 
@@ -90,9 +93,10 @@ columns, so there's no fullscreen launcher, no tiles and no extra dock or bar.
 * No Windows files are changed. If you turn the mod off, the normal Start menu is back.
 * The mod doesn't go online. Windhawk itself downloads symbols from Microsoft on the first
   start and after some Windows updates, which can take a minute.
-* It's for 64-bit Windows 11. Don't use it together with another mod that replaces the
-  Start menu.
-* The menu is in English or German.
+* It's for 64-bit Windows 11. Don't use it together with another mod or program that
+  replaces the Start menu.
+* The menu uses the language of Windows: English, German and 27 more. Right-to-left languages
+  aren't included yet. If a translation sounds wrong, please tell me on GitHub.
 
 Photos in the pictures: [Anders Jildén](https://unsplash.com/photos/uwbajDCODj4),
 [Dave Hoefler](https://unsplash.com/photos/jWM64nraN_Y) and
@@ -155,6 +159,30 @@ Photos in the pictures: [Anders Jildén](https://unsplash.com/photos/uwbajDCODj4
     $options:de-DE:
     - small: Normal
     - large: Groß
+  - iconSize: normal
+    $name: Icon size
+    $name:de-DE: Größe der Symbole
+    $options:
+    - normal: Normal
+    - small: "Small, with less space between the entries"
+    $options:de-DE:
+    - normal: Normal
+    - small: "Klein, die Einträge stehen enger"
+  - position: auto
+    $name: Where the menu opens
+    $name:de-DE: Wo das Menü aufgeht
+    $description: "If the taskbar is on the side, left means at the top and right means at the bottom."
+    $description:de-DE: "Ist die Taskleiste an der Seite, heißt links oben und rechts unten."
+    $options:
+    - auto: "Automatic: where the taskbar icons are"
+    - left: Left
+    - center: Center
+    - right: Right
+    $options:de-DE:
+    - auto: "Automatisch: wo die Symbole der Taskleiste sind"
+    - left: Links
+    - center: Mitte
+    - right: Rechts
   - spacing: none
     $name: Space around the menu
     $name:de-DE: Abstand zum Rand
@@ -204,6 +232,9 @@ Photos in the pictures: [Anders Jildén](https://unsplash.com/photos/uwbajDCODj4
     $options:de-DE:
     - menu: Direkt im Menü
     - flyout: "Als Flyout: ein Eintrag für alle, so bleibt das Menü klein"
+  - allOnHover: false
+    $name: "All Programs opens by itself when the mouse rests on it"
+    $name:de-DE: "Alle Programme öffnet sich von selbst, wenn die Maus darauf stehen bleibt"
   $name: Content
   $name:de-DE: Inhalt
 - effects:
@@ -216,9 +247,17 @@ Photos in the pictures: [Anders Jildén](https://unsplash.com/photos/uwbajDCODj4
   - mono: false
     $name: "Mono: app icons are gray until the mouse is on them"
     $name:de-DE: "Mono: App-Symbole sind grau, bis die Maus darauf steht"
-  - slide: false
-    $name: "Slide: the menu slides up from the taskbar when it opens"
-    $name:de-DE: "Gleiten: das Menü gleitet beim Öffnen hinter der Taskleiste hervor"
+  - animation: none
+    $name: Animation when the menu opens and closes
+    $name:de-DE: Animation beim Öffnen und Schließen
+    $options:
+    - none: None
+    - slide: "Slide: up from the taskbar, and back again"
+    - fade: "Fade: in and out"
+    $options:de-DE:
+    - none: Keine
+    - slide: "Gleiten: hinter der Taskleiste hervor und wieder zurück"
+    - fade: "Einblenden: ein und wieder aus"
   $name: Effects
   $name:de-DE: Effekte
   $description: They work with every design and can be combined.
@@ -239,6 +278,7 @@ Photos in the pictures: [Anders Jildén](https://unsplash.com/photos/uwbajDCODj4
 #include <dwmapi.h>
 #include <dwrite.h>
 #include <eventtoken.h>
+#include <imm.h>
 #include <msdasc.h>
 #include <objbase.h>
 #include <oledb.h>
@@ -256,6 +296,7 @@ Photos in the pictures: [Anders Jildén](https://unsplash.com/photos/uwbajDCODj4
 #include <wincodec.h>
 #include <windhawk_utils.h>
 #include <windows.h>
+#include <windows.ui.viewmanagement.h>
 #include <windowsx.h>
 #include <winstring.h>
 #include <wtsapi32.h>
@@ -452,6 +493,7 @@ enum DesignStyle {
     DS_HEADER,
     DS_GRID
 };
+enum Position { POS_AUTO, POS_LEFT, POS_CENTER, POS_RIGHT };
 enum Effect { FX_GLOW = 1, FX_EDGE = 2, FX_MONO = 4 };  // can be combined
 static const uint32_t kAutoColor = 0xFFFFFFFF;
 
@@ -465,11 +507,15 @@ struct Settings {
     int opacity = 0;              // tint opacity in percent
     int userPicture = PIC_WINDOWS;
     bool folderFlyout = false;  // the added folders share one entry
+    bool allOnHover = false;    // "All Programs" opens without a click
     int design = DS_MODERN;
     bool largeText = false;
+    bool smallIcons = false;  // and lower rows
+    int position = POS_AUTO;
     bool spacing = false;  // some space to the taskbar and the screen edges
     int effects = 0;       // Effect flags
     bool slide = false;    // comes up from behind the taskbar
+    bool fade = false;     // never both
 };
 static Settings g_set;
 
@@ -539,6 +585,7 @@ static void LoadSettings() {
     g_set.folderFlyout = f && !wcscmp(f, L"flyout");
     if (f)
         Wh_FreeStringSetting(f);
+    g_set.allOnHover = Wh_GetIntSetting(L"content.allOnHover") != 0;
     PCWSTR d = Wh_GetStringSetting(L"look.design");
     g_set.design = ParseDesign(d);
     if (d)
@@ -547,6 +594,14 @@ static void LoadSettings() {
     g_set.largeText = t && !wcscmp(t, L"large");
     if (t)
         Wh_FreeStringSetting(t);
+    PCWSTR i = Wh_GetStringSetting(L"look.iconSize");
+    g_set.smallIcons = i && !wcscmp(i, L"small");
+    if (i)
+        Wh_FreeStringSetting(i);
+    PCWSTR o = Wh_GetStringSetting(L"look.position");
+    g_set.position = FindName(o, {L"auto", L"left", L"center", L"right"});
+    if (o)
+        Wh_FreeStringSetting(o);
     PCWSTR e = Wh_GetStringSetting(L"look.spacing");
     g_set.spacing = e && !wcscmp(e, L"small");
     if (e)
@@ -554,7 +609,11 @@ static void LoadSettings() {
     g_set.effects = (Wh_GetIntSetting(L"effects.glow") ? FX_GLOW : 0) |
                     (Wh_GetIntSetting(L"effects.edge") ? FX_EDGE : 0) |
                     (Wh_GetIntSetting(L"effects.mono") ? FX_MONO : 0);
-    g_set.slide = Wh_GetIntSetting(L"effects.slide") != 0;
+    PCWSTR m = Wh_GetStringSetting(L"effects.animation");
+    g_set.slide = m && !wcscmp(m, L"slide");
+    g_set.fade = m && !wcscmp(m, L"fade");
+    if (m)
+        Wh_FreeStringSetting(m);
 }
 
 // ----------------------------------------------------------------------------
@@ -567,82 +626,618 @@ struct Strings {
         *settingsSection, *files, *moveUp, *moveDown, *listEmpty, *listHint,
         *searchHint, *open, *folders, *addFolder, *changeIcon, *bringBack,
         *pickFolder, *notSaved, *notDone;
+    const wchar_t* icons[14];  // for the entries of kFolderIcons
 };
-static const Strings kDE = {L"Alle Programme",
-                            L"Zurück",
-                            L"Weitere Ergebnisse anzeigen",
-                            L"Programme",
-                            L"Zuletzt verwendet",
-                            L"PC",
-                            L"Systemsteuerung",
-                            L"Einstellungen",
-                            L"Ausführen...",
-                            L"Herunterfahren",
-                            L"Benutzer wechseln",
-                            L"Abmelden",
-                            L"Sperren",
-                            L"Neu starten",
-                            L"Energie sparen",
-                            L"Ruhezustand",
-                            L"Zum Startmenü hinzufügen",
-                            L"Aus dem Startmenü entfernen",
-                            L"Aus Liste entfernen",
-                            L"Keine Elemente entsprechen der Suche.",
-                            L"Einstellungen",
-                            L"Dateien",
-                            L"Nach oben",
-                            L"Nach unten",
-                            L"Hier stehen deine Apps.",
-                            L"Rechtsklick auf eine App → hinzufügen",
-                            L"Suchen",
-                            L"Öffnen",
-                            L"Meine Ordner",
-                            L"Ordner hinzufügen...",
-                            L"Symbol ändern",
-                            L"Zurückholen",
-                            L"Ordner für das Startmenü auswählen",
-                            L"Die Änderung konnte nicht gespeichert werden. "
-                            L"Vielleicht ist kein Platz mehr frei, oder ein "
-                            L"anderes Programm benutzt die Liste gerade.",
-                            L"Windows hat das nicht ausgeführt."};
-static const Strings kEN = {L"All Programs",
-                            L"Back",
-                            L"See more results",
-                            L"Programs",
-                            L"Recent items",
-                            L"This PC",
-                            L"Control Panel",
-                            L"Settings",
-                            L"Run...",
-                            L"Shut down",
-                            L"Switch user",
-                            L"Sign out",
-                            L"Lock",
-                            L"Restart",
-                            L"Sleep",
-                            L"Hibernate",
-                            L"Add to Start menu",
-                            L"Remove from Start menu",
-                            L"Remove from this list",
-                            L"No items match your search.",
-                            L"Settings",
-                            L"Files",
-                            L"Move up",
-                            L"Move down",
-                            L"Your apps go here.",
-                            L"Right-click an app → Add",
-                            L"Search",
-                            L"Open",
-                            L"My folders",
-                            L"Add folder...",
-                            L"Change icon",
-                            L"Bring back",
-                            L"Choose a folder for the Start menu",
-                            L"The change could not be saved. The disk may be "
-                            L"full, or another program is using the list.",
-                            L"Windows did not do this."};
+static const Strings kDE = {
+    L"Alle Programme",
+    L"Zurück",
+    L"Weitere Ergebnisse anzeigen",
+    L"Programme",
+    L"Zuletzt verwendet",
+    L"PC",
+    L"Systemsteuerung",
+    L"Einstellungen",
+    L"Ausführen...",
+    L"Herunterfahren",
+    L"Benutzer wechseln",
+    L"Abmelden",
+    L"Sperren",
+    L"Neu starten",
+    L"Energie sparen",
+    L"Ruhezustand",
+    L"Zum Startmenü hinzufügen",
+    L"Aus dem Startmenü entfernen",
+    L"Aus Liste entfernen",
+    L"Nichts gefunden.",
+    L"Einstellungen",
+    L"Dateien",
+    L"Nach oben",
+    L"Nach unten",
+    L"Hier stehen deine Apps.",
+    L"App rechtsklicken → hinzufügen",
+    L"Suchen",
+    L"Öffnen",
+    L"Meine Ordner",
+    L"Ordner hinzufügen...",
+    L"Symbol ändern",
+    L"Zurückholen",
+    L"Ordner für das Startmenü auswählen",
+    L"Die Änderung konnte nicht gespeichert werden. "
+    L"Vielleicht ist kein Platz mehr frei, oder ein "
+    L"anderes Programm benutzt die Liste gerade.",
+    L"Windows hat das nicht ausgeführt.",
+    {L"Ordner", L"Spiele", L"Filme", L"Musik", L"Fotos", L"Arbeit", L"Schule",
+     L"Bücher", L"Code", L"Desktop", L"Laufwerk", L"Cloud", L"Stern", L"Herz"}};
+static const Strings kEN = {
+    L"All Programs",
+    L"Back",
+    L"See more results",
+    L"Programs",
+    L"Recent items",
+    L"This PC",
+    L"Control Panel",
+    L"Settings",
+    L"Run...",
+    L"Shut down",
+    L"Switch user",
+    L"Sign out",
+    L"Lock",
+    L"Restart",
+    L"Sleep",
+    L"Hibernate",
+    L"Add to Start menu",
+    L"Remove from Start menu",
+    L"Remove from this list",
+    L"No items match your search.",
+    L"Settings",
+    L"Files",
+    L"Move up",
+    L"Move down",
+    L"Your apps go here.",
+    L"Right-click an app → Add",
+    L"Search",
+    L"Open",
+    L"My folders",
+    L"Add folder...",
+    L"Change icon",
+    L"Bring back",
+    L"Choose a folder for the Start menu",
+    L"The change could not be saved. The disk may be "
+    L"full, or another program is using the list.",
+    L"Windows did not do this.",
+    {L"Folder", L"Games", L"Movies", L"Music", L"Photos", L"Work", L"School",
+     L"Books", L"Code", L"Desktop", L"Drive", L"Cloud", L"Star", L"Heart"}};
+
+// clang-format off: a language per block, in the order of the struct
+// Portuguese (Brazil)
+static const Strings kPtBr = {
+    L"Todos os programas", L"Voltar", L"Ver mais resultados", L"Programas",
+    L"Itens recentes", L"Este Computador", L"Painel de Controle",
+    L"Configurações", L"Executar...", L"Desligar", L"Trocar usuário", L"Sair",
+    L"Bloquear", L"Reiniciar", L"Suspender", L"Hibernar",
+    L"Adicionar ao menu Iniciar", L"Remover do menu Iniciar",
+    L"Remover desta lista", L"Nada encontrado.",
+    L"Configurações", L"Arquivos", L"Mover para cima", L"Mover para baixo",
+    L"Seus aplicativos ficam aqui.", L"Clique direito no app → Adicionar",
+    L"Pesquisar", L"Abrir", L"Minhas pastas", L"Adicionar pasta...",
+    L"Alterar ícone", L"Trazer de volta",
+    L"Escolha uma pasta para o menu Iniciar",
+    L"Não foi possível salvar a alteração. O disco pode estar cheio ou outro "
+    L"programa está usando a lista.",
+    L"O Windows não executou esta ação.",
+    {L"Pasta", L"Jogos", L"Filmes", L"Música", L"Fotos", L"Trabalho", L"Escola",
+    L"Livros", L"Código", L"Área de trabalho", L"Unidade", L"Nuvem", L"Estrela",
+    L"Coração"}};
+// Portuguese (Portugal)
+static const Strings kPtPt = {
+    L"Todos os programas", L"Voltar", L"Ver mais resultados", L"Programas",
+    L"Itens recentes", L"Este PC", L"Painel de Controlo", L"Definições",
+    L"Executar...", L"Encerrar", L"Mudar de utilizador", L"Terminar sessão",
+    L"Bloquear", L"Reiniciar", L"Suspender", L"Hibernar",
+    L"Adicionar ao menu Iniciar", L"Remover do menu Iniciar",
+    L"Remover desta lista", L"Nada encontrado.",
+    L"Definições", L"Ficheiros", L"Mover para cima", L"Mover para baixo",
+    L"As suas aplicações ficam aqui.", L"Clique direito numa app → Adicionar",
+    L"Procurar", L"Abrir", L"As minhas pastas", L"Adicionar pasta...",
+    L"Alterar ícone", L"Repor", L"Escolha uma pasta para o menu Iniciar",
+    L"Não foi possível guardar a alteração. O disco pode estar cheio ou "
+    L"outro programa está a utilizar a lista.",
+    L"O Windows não executou esta ação.",
+    {L"Pasta", L"Jogos", L"Filmes", L"Música", L"Fotografias", L"Trabalho",
+    L"Escola", L"Livros", L"Código", L"Ambiente de trabalho", L"Unidade",
+    L"Nuvem", L"Estrela", L"Coração"}};
+// Spanish
+static const Strings kEs = {
+    L"Todos los programas", L"Atrás", L"Ver más resultados", L"Programas",
+    L"Recientes", L"Este equipo", L"Panel de control",
+    L"Configuración", L"Ejecutar...", L"Apagar", L"Cambiar de usuario",
+    L"Cerrar sesión", L"Bloquear", L"Reiniciar", L"Suspender", L"Hibernar",
+    L"Agregar al menú Inicio", L"Quitar del menú Inicio",
+    L"Quitar de esta lista", L"No se encontró nada.",
+    L"Configuración", L"Archivos", L"Subir", L"Bajar",
+    L"Aquí van tus aplicaciones.", L"Clic derecho en una app → Agregar",
+    L"Buscar", L"Abrir", L"Mis carpetas", L"Agregar carpeta...",
+    L"Cambiar icono", L"Recuperar", L"Elige una carpeta para el menú Inicio",
+    L"No se pudo guardar el cambio. Puede que el disco esté lleno o que otro "
+    L"programa esté usando la lista.",
+    L"Windows no realizó esta acción.",
+    {L"Carpeta", L"Juegos", L"Películas", L"Música", L"Fotos", L"Trabajo",
+    L"Escuela", L"Libros", L"Código", L"Escritorio", L"Unidad", L"Nube",
+    L"Estrella", L"Corazón"}};
+// French
+static const Strings kFr = {
+    L"Tous les programmes", L"Retour", L"Voir plus de résultats", L"Programmes",
+    L"Éléments récents", L"Ce PC", L"Panneau de config.", L"Paramètres",
+    L"Exécuter...", L"Arrêter", L"Changer d'utilisateur", L"Se déconnecter",
+    L"Verrouiller", L"Redémarrer", L"Mettre en veille",
+    L"Mettre en veille prolongée", L"Ajouter au menu Démarrer",
+    L"Supprimer du menu Démarrer", L"Supprimer de cette liste",
+    L"Aucun résultat.", L"Paramètres", L"Fichiers",
+    L"Monter", L"Descendre", L"Vos applications iront ici.",
+    L"Clic droit sur une app → Ajouter", L"Rechercher", L"Ouvrir",
+    L"Mes dossiers", L"Ajouter un dossier...", L"Changer l'icône", L"Rétablir",
+    L"Choisissez un dossier pour le menu Démarrer",
+    L"La modification n'a pas pu être enregistrée. Le disque est peut-être "
+    L"plein, ou un autre programme utilise la liste.",
+    L"Windows n'a pas effectué cette action.",
+    {L"Dossier", L"Jeux", L"Films", L"Musique", L"Photos", L"Travail", L"École",
+    L"Livres", L"Code", L"Bureau", L"Lecteur", L"Nuage", L"Étoile", L"Cœur"}};
+// Italian
+static const Strings kIt = {
+    L"Tutti i programmi", L"Indietro", L"Mostra altri risultati", L"Programmi",
+    L"Elementi recenti", L"Questo PC", L"Pannello di controllo",
+    L"Impostazioni", L"Esegui...", L"Arresta", L"Cambia utente", L"Disconnetti",
+    L"Blocca", L"Riavvia", L"Sospendi", L"Iberna", L"Aggiungi al menu Start",
+    L"Rimuovi dal menu Start", L"Rimuovi da questo elenco",
+    L"Nessun risultato.", L"Impostazioni", L"File",
+    L"Sposta su", L"Sposta giù", L"Qui vanno le tue app.",
+    L"Clic destro su un'app → Aggiungi", L"Cerca", L"Apri", L"Le mie cartelle",
+    L"Aggiungi cartella...", L"Cambia icona", L"Ripristina",
+    L"Scegli una cartella per il menu Start",
+    L"Impossibile salvare la modifica. Il disco potrebbe essere pieno oppure "
+    L"un altro programma sta usando l'elenco.",
+    L"Windows non ha eseguito l'operazione.",
+    {L"Cartella", L"Giochi", L"Film", L"Musica", L"Foto", L"Lavoro", L"Scuola",
+    L"Libri", L"Codice", L"Desktop", L"Unità", L"Cloud", L"Stella", L"Cuore"}};
+// Dutch
+static const Strings kNl = {
+    L"Alle programma's", L"Terug", L"Meer resultaten weergeven", L"Programma's",
+    L"Recente items", L"Deze pc", L"Configuratiescherm", L"Instellingen",
+    L"Uitvoeren...", L"Afsluiten", L"Andere gebruiker", L"Afmelden",
+    L"Vergrendelen", L"Opnieuw opstarten", L"Slaapstand", L"Sluimerstand",
+    L"Toevoegen aan menu Start", L"Verwijderen uit menu Start",
+    L"Verwijderen uit deze lijst", L"Geen items gevonden.", L"Instellingen",
+    L"Bestanden", L"Omhoog", L"Omlaag", L"Hier komen je apps.",
+    L"Rechtsklik op een app → Toevoegen", L"Zoeken", L"Openen", L"Mijn mappen",
+    L"Map toevoegen...", L"Pictogram wijzigen", L"Terugzetten",
+    L"Kies een map voor het menu Start",
+    L"De wijziging kan niet worden opgeslagen. Misschien is de schijf vol of "
+    L"gebruikt een ander programma de lijst.",
+    L"Windows heeft dit niet uitgevoerd.",
+    {L"Map", L"Games", L"Films", L"Muziek", L"Foto's", L"Werk", L"School",
+    L"Boeken", L"Code", L"Bureaublad", L"Station", L"Cloud", L"Ster", L"Hart"}};
+// Polish
+static const Strings kPl = {
+    L"Wszystkie programy", L"Wstecz", L"Pokaż więcej wyników", L"Programy",
+    L"Ostatnie elementy", L"Ten komputer", L"Panel sterowania", L"Ustawienia",
+    L"Uruchom...", L"Zamknij", L"Przełącz użytkownika", L"Wyloguj", L"Zablokuj",
+    L"Uruchom ponownie", L"Uśpij", L"Hibernuj", L"Dodaj do menu Start",
+    L"Usuń z menu Start", L"Usuń z tej listy",
+    L"Brak wyników.", L"Ustawienia", L"Pliki",
+    L"Przenieś w górę", L"Przenieś w dół", L"Tu będą twoje aplikacje.",
+    L"Prawy przycisk na aplikacji → Dodaj", L"Szukaj", L"Otwórz",
+    L"Moje foldery", L"Dodaj folder...", L"Zmień ikonę", L"Przywróć",
+    L"Wybierz folder do menu Start",
+    L"Nie można zapisać zmiany. Być może dysk jest pełny albo inny program "
+    L"używa listy.",
+    L"System Windows nie wykonał tej operacji.",
+    {L"Folder", L"Gry", L"Filmy", L"Muzyka", L"Zdjęcia", L"Praca", L"Szkoła",
+    L"Książki", L"Kod", L"Pulpit", L"Dysk", L"Chmura", L"Gwiazda", L"Serce"}};
+// Turkish
+static const Strings kTr = {
+    L"Tüm Programlar", L"Geri", L"Diğer sonuçları göster", L"Programlar",
+    L"Son kullanılanlar", L"Bu Bilgisayar", L"Denetim Masası", L"Ayarlar",
+    L"Çalıştır...", L"Kapat", L"Kullanıcı değiştir", L"Oturumu kapat",
+    L"Kilitle", L"Yeniden başlat", L"Uyku", L"Hazırda beklet",
+    L"Başlat menüsüne ekle", L"Başlat menüsünden kaldır", L"Bu listeden kaldır",
+    L"Aramanızla eşleşen öğe yok.", L"Ayarlar", L"Dosyalar", L"Yukarı taşı",
+    L"Aşağı taşı", L"Uygulamalarınız burada görünür.",
+    L"Uygulamaya sağ tıklayın → Ekle", L"Ara", L"Aç", L"Klasörlerim",
+    L"Klasör ekle...", L"Simgeyi değiştir", L"Geri getir",
+    L"Başlat menüsü için bir klasör seçin",
+    L"Değişiklik kaydedilemedi. Disk dolu olabilir veya başka bir program "
+    L"listeyi kullanıyor olabilir.",
+    L"Windows bu işlemi gerçekleştirmedi.",
+    {L"Klasör", L"Oyunlar", L"Filmler", L"Müzik", L"Fotoğraflar", L"İş", L"Okul",
+    L"Kitaplar", L"Kod", L"Masaüstü", L"Sürücü", L"Bulut", L"Yıldız", L"Kalp"}};
+// Russian
+static const Strings kRu = {
+    L"Все программы", L"Назад", L"Другие результаты", L"Программы", L"Недавние",
+    L"Этот компьютер", L"Панель управления", L"Параметры", L"Выполнить...",
+    L"Выключить", L"Сменить пользователя", L"Выйти", L"Заблокировать",
+    L"Перезагрузить", L"Спящий режим", L"Гибернация", L"Добавить в меню «Пуск»",
+    L"Удалить из меню «Пуск»", L"Удалить из этого списка",
+    L"Ничего не найдено.", L"Параметры", L"Файлы", L"Вверх", L"Вниз",
+    L"Здесь будут ваши приложения.", L"Правый щелчок → «Добавить»", L"Поиск",
+    L"Открыть", L"Мои папки", L"Добавить папку...", L"Сменить значок",
+    L"Вернуть", L"Выберите папку для меню «Пуск»",
+    L"Не удалось сохранить изменение. Возможно, диск заполнен или список "
+    L"используется другой программой.",
+    L"Windows не выполнила это действие.",
+    {L"Папка", L"Игры", L"Фильмы", L"Музыка", L"Фото", L"Работа", L"Учёба",
+    L"Книги", L"Код", L"Рабочий стол", L"Диск", L"Облако", L"Звезда", L"Сердце"}};
+// Ukrainian
+static const Strings kUk = {
+    L"Усі програми", L"Назад", L"Інші результати", L"Програми", L"Нещодавні",
+    L"Цей ПК", L"Панель керування", L"Параметри", L"Виконати...", L"Вимкнути",
+    L"Змінити користувача", L"Вийти", L"Заблокувати", L"Перезавантажити",
+    L"Режим сну", L"Глибокий сон", L"Додати до меню «Пуск»",
+    L"Видалити з меню «Пуск»", L"Видалити з цього списку",
+    L"Нічого не знайдено.", L"Параметри", L"Файли", L"Вгору", L"Вниз",
+    L"Тут будуть ваші програми.", L"Клацніть правою → «Додати»", L"Пошук",
+    L"Відкрити", L"Мої папки", L"Додати папку...", L"Змінити значок",
+    L"Повернути", L"Виберіть папку для меню «Пуск»",
+    L"Не вдалося зберегти зміну. Можливо, диск заповнений або список "
+    L"використовує інша програма.",
+    L"Windows не виконала цю дію.",
+    {L"Папка", L"Ігри", L"Фільми", L"Музика", L"Фото", L"Робота", L"Навчання",
+    L"Книги", L"Код", L"Робочий стіл", L"Диск", L"Хмара", L"Зірка", L"Серце"}};
+// Czech
+static const Strings kCs = {
+    L"Všechny programy", L"Zpět", L"Zobrazit další výsledky", L"Programy",
+    L"Poslední položky", L"Tento počítač", L"Ovládací panely", L"Nastavení",
+    L"Spustit...", L"Vypnout", L"Přepnout uživatele", L"Odhlásit se",
+    L"Zamknout", L"Restartovat", L"Režim spánku", L"Hibernace",
+    L"Přidat do nabídky Start", L"Odebrat z nabídky Start",
+    L"Odebrat z tohoto seznamu", L"Nic nebylo nalezeno.",
+    L"Nastavení", L"Soubory", L"Nahoru", L"Dolů", L"Sem patří vaše aplikace.",
+    L"Klikněte pravým na aplikaci → Přidat", L"Hledat", L"Otevřít",
+    L"Moje složky", L"Přidat složku...", L"Změnit ikonu", L"Vrátit zpět",
+    L"Vyberte složku pro nabídku Start",
+    L"Změnu se nepodařilo uložit. Disk může být plný nebo seznam používá "
+    L"jiný program.",
+    L"Systém Windows tuto akci neprovedl.",
+    {L"Složka", L"Hry", L"Filmy", L"Hudba", L"Fotky", L"Práce", L"Škola",
+    L"Knihy", L"Kód", L"Plocha", L"Jednotka", L"Cloud", L"Hvězda", L"Srdce"}};
+// Slovak
+static const Strings kSk = {
+    L"Všetky programy", L"Späť", L"Zobraziť ďalšie výsledky", L"Programy",
+    L"Posledné položky", L"Tento počítač", L"Ovládací panel", L"Nastavenia",
+    L"Spustiť...", L"Vypnúť", L"Prepnúť používateľa", L"Odhlásiť sa",
+    L"Zamknúť", L"Reštartovať", L"Režim spánku", L"Hibernácia",
+    L"Pridať do ponuky Štart", L"Odstrániť z ponuky Štart",
+    L"Odstrániť z tohto zoznamu", L"Nič sa nenašlo.",
+    L"Nastavenia", L"Súbory", L"Nahor", L"Nadol", L"Sem patria vaše aplikácie.",
+    L"Kliknite pravým na aplikáciu → Pridať", L"Hľadať", L"Otvoriť",
+    L"Moje priečinky", L"Pridať priečinok...", L"Zmeniť ikonu", L"Vrátiť späť",
+    L"Vyberte priečinok pre ponuku Štart",
+    L"Zmenu sa nepodarilo uložiť. Disk môže byť plný alebo zoznam používa "
+    L"iný program.",
+    L"Systém Windows túto akciu nevykonal.",
+    {L"Priečinok", L"Hry", L"Filmy", L"Hudba", L"Fotky", L"Práca", L"Škola",
+    L"Knihy", L"Kód", L"Pracovná plocha", L"Jednotka", L"Cloud", L"Hviezda",
+    L"Srdce"}};
+// Swedish
+static const Strings kSv = {
+    L"Alla program", L"Tillbaka", L"Visa fler resultat", L"Program",
+    L"Senaste objekt", L"Den här datorn", L"Kontrollpanelen", L"Inställningar",
+    L"Kör...", L"Stäng av", L"Växla användare", L"Logga ut", L"Lås",
+    L"Starta om", L"Strömsparläge", L"Viloläge", L"Lägg till på Start-menyn",
+    L"Ta bort från Start-menyn", L"Ta bort från listan",
+    L"Inga objekt matchar sökningen.", L"Inställningar", L"Filer",
+    L"Flytta upp", L"Flytta ned", L"Här hamnar dina appar.",
+    L"Högerklicka på en app → Lägg till", L"Sök", L"Öppna", L"Mina mappar",
+    L"Lägg till mapp...", L"Byt ikon", L"Ta tillbaka",
+    L"Välj en mapp för Start-menyn",
+    L"Ändringen kunde inte sparas. Disken kan vara full, eller så använder "
+    L"ett annat program listan.",
+    L"Windows utförde inte åtgärden.",
+    {L"Mapp", L"Spel", L"Filmer", L"Musik", L"Foton", L"Arbete", L"Skola",
+    L"Böcker", L"Kod", L"Skrivbord", L"Enhet", L"Moln", L"Stjärna", L"Hjärta"}};
+// Danish
+static const Strings kDa = {
+    L"Alle programmer", L"Tilbage", L"Vis flere resultater", L"Programmer",
+    L"Seneste elementer", L"Denne pc", L"Kontrolpanel", L"Indstillinger",
+    L"Kør...", L"Luk computeren", L"Skift bruger", L"Log af", L"Lås",
+    L"Genstart", L"Slumre", L"Dvale", L"Føj til menuen Start",
+    L"Fjern fra menuen Start", L"Fjern fra listen",
+    L"Ingen elementer matcher søgningen.", L"Indstillinger", L"Filer",
+    L"Flyt op", L"Flyt ned", L"Her kommer dine apps.",
+    L"Højreklik på en app → Tilføj", L"Søg", L"Åbn", L"Mine mapper",
+    L"Tilføj mappe...", L"Skift ikon", L"Hent tilbage",
+    L"Vælg en mappe til menuen Start",
+    L"Ændringen kunne ikke gemmes. Disken er måske fuld, eller et andet "
+    L"program bruger listen.",
+    L"Windows udførte ikke handlingen.",
+    {L"Mappe", L"Spil", L"Film", L"Musik", L"Billeder", L"Arbejde", L"Skole",
+    L"Bøger", L"Kode", L"Skrivebord", L"Drev", L"Sky", L"Stjerne", L"Hjerte"}};
+// Norwegian
+static const Strings kNb = {
+    L"Alle programmer", L"Tilbake", L"Vis flere resultater", L"Programmer",
+    L"Siste elementer", L"Denne PC-en", L"Kontrollpanel", L"Innstillinger",
+    L"Kjør...", L"Slå av", L"Bytt bruker", L"Logg av", L"Lås", L"Start på nytt",
+    L"Hvilemodus", L"Dvalemodus", L"Legg til på Start-menyen",
+    L"Fjern fra Start-menyen", L"Fjern fra denne listen",
+    L"Ingen treff.", L"Innstillinger", L"Filer",
+    L"Flytt opp", L"Flytt ned", L"Her kommer appene dine.",
+    L"Høyreklikk på en app → Legg til", L"Søk", L"Åpne", L"Mine mapper",
+    L"Legg til mappe...", L"Bytt ikon", L"Hent tilbake",
+    L"Velg en mappe til Start-menyen",
+    L"Endringen kunne ikke lagres. Disken kan være full, eller et annet "
+    L"program bruker listen.",
+    L"Windows utførte ikke handlingen.",
+    {L"Mappe", L"Spill", L"Filmer", L"Musikk", L"Bilder", L"Arbeid", L"Skole",
+    L"Bøker", L"Kode", L"Skrivebord", L"Stasjon", L"Sky", L"Stjerne", L"Hjerte"}};
+// Finnish
+static const Strings kFi = {
+    L"Kaikki ohjelmat", L"Takaisin", L"Näytä lisää tuloksia", L"Ohjelmat",
+    L"Viimeisimmät", L"Tämä tietokone", L"Ohjauspaneeli", L"Asetukset",
+    L"Suorita...", L"Sammuta", L"Vaihda käyttäjää", L"Kirjaudu ulos",
+    L"Lukitse", L"Käynnistä uudelleen", L"Lepotila", L"Horrostila",
+    L"Lisää Käynnistä-valikkoon", L"Poista Käynnistä-valikosta",
+    L"Poista tästä luettelosta", L"Haku ei tuottanut tuloksia.", L"Asetukset",
+    L"Tiedostot", L"Siirrä ylös", L"Siirrä alas",
+    L"Sovelluksesi tulevat tähän.", L"Napsauta oikealla sovellusta → Lisää",
+    L"Haku", L"Avaa", L"Omat kansiot", L"Lisää kansio...", L"Vaihda kuvake",
+    L"Palauta", L"Valitse kansio Käynnistä-valikkoon",
+    L"Muutosta ei voitu tallentaa. Levy voi olla täynnä, tai toinen ohjelma "
+    L"käyttää luetteloa.",
+    L"Windows ei suorittanut toimintoa.",
+    {L"Kansio", L"Pelit", L"Elokuvat", L"Musiikki", L"Valokuvat", L"Työ",
+    L"Koulu", L"Kirjat", L"Koodi", L"Työpöytä", L"Asema", L"Pilvi", L"Tähti",
+    L"Sydän"}};
+// Hungarian
+static const Strings kHu = {
+    L"Minden program", L"Vissza", L"További találatok", L"Programok",
+    L"Legutóbbi elemek", L"Ez a gép", L"Vezérlőpult", L"Gépház", L"Futtatás...",
+    L"Leállítás", L"Felhasználóváltás", L"Kijelentkezés", L"Zárolás",
+    L"Újraindítás", L"Alvó állapot", L"Hibernálás",
+    L"Hozzáadás a Start menühöz", L"Eltávolítás a Start menüből",
+    L"Eltávolítás a listáról", L"Nincs a keresésnek megfelelő elem.", L"Gépház",
+    L"Fájlok", L"Mozgatás fel", L"Mozgatás le",
+    L"Ide kerülnek az alkalmazásaid.", L"Jobb gomb egy appra → Hozzáadás",
+    L"Keresés", L"Megnyitás", L"Saját mappák", L"Mappa hozzáadása...",
+    L"Ikon módosítása", L"Visszaállítás", L"Mappa kiválasztása a Start menühöz",
+    L"A módosítást nem sikerült menteni. Lehet, hogy megtelt a lemez, vagy "
+    L"egy másik program használja a listát.",
+    L"A Windows nem hajtotta végre a műveletet.",
+    {L"Mappa", L"Játékok", L"Filmek", L"Zene", L"Fotók", L"Munka", L"Iskola",
+    L"Könyvek", L"Kód", L"Asztal", L"Meghajtó", L"Felhő", L"Csillag", L"Szív"}};
+// Romanian
+static const Strings kRo = {
+    L"Toate programele", L"Înapoi", L"Mai multe rezultate", L"Programe",
+    L"Elemente recente", L"Acest PC", L"Panou de control", L"Setări",
+    L"Executare...", L"Închidere", L"Comutare utilizator", L"Deconectare",
+    L"Blocare", L"Repornire", L"Repaus", L"Hibernare",
+    L"Adăugare la meniul Start", L"Eliminare din meniul Start",
+    L"Eliminare din listă", L"Niciun rezultat.",
+    L"Setări", L"Fișiere", L"Mutare în sus", L"Mutare în jos",
+    L"Aici vin aplicațiile tale.", L"Clic dreapta pe aplicație → Adăugare",
+    L"Căutare", L"Deschidere", L"Folderele mele", L"Adăugare folder...",
+    L"Schimbare pictogramă", L"Readucere",
+    L"Alegeți un folder pentru meniul Start",
+    L"Modificarea nu a putut fi salvată. Este posibil ca discul să fie plin "
+    L"sau ca alt program să folosească lista.",
+    L"Windows nu a efectuat această acțiune.",
+    {L"Folder", L"Jocuri", L"Filme", L"Muzică", L"Fotografii", L"Serviciu",
+    L"Școală", L"Cărți", L"Cod", L"Desktop", L"Unitate", L"Cloud", L"Stea",
+    L"Inimă"}};
+// Greek
+static const Strings kEl = {
+    L"Όλα τα προγράμματα", L"Πίσω", L"Περισσότερα αποτελέσματα", L"Προγράμματα",
+    L"Πρόσφατα", L"Υπολογιστής", L"Πίνακας Ελέγχου", L"Ρυθμίσεις",
+    L"Εκτέλεση...", L"Τερματισμός", L"Αλλαγή χρήστη", L"Αποσύνδεση",
+    L"Κλείδωμα", L"Επανεκκίνηση", L"Αναστολή λειτουργίας", L"Αδρανοποίηση",
+    L"Προσθήκη στο μενού Έναρξη", L"Κατάργηση από το μενού Έναρξη",
+    L"Κατάργηση από τη λίστα", L"Δεν βρέθηκαν στοιχεία.", L"Ρυθμίσεις",
+    L"Αρχεία", L"Μετακίνηση επάνω", L"Μετακίνηση κάτω",
+    L"Εδώ μπαίνουν οι εφαρμογές σας.", L"Δεξί κλικ σε εφαρμογή → Προσθήκη",
+    L"Αναζήτηση", L"Άνοιγμα", L"Οι φάκελοί μου", L"Προσθήκη φακέλου...",
+    L"Αλλαγή εικονιδίου", L"Επαναφορά", L"Επιλέξτε φάκελο για το μενού Έναρξη",
+    L"Δεν ήταν δυνατή η αποθήκευση της αλλαγής. Ίσως ο δίσκος είναι γεμάτος "
+    L"ή κάποιο άλλο πρόγραμμα χρησιμοποιεί τη λίστα.",
+    L"Τα Windows δεν εκτέλεσαν την ενέργεια.",
+    {L"Φάκελος", L"Παιχνίδια", L"Ταινίες", L"Μουσική", L"Φωτογραφίες",
+    L"Εργασία", L"Σχολείο", L"Βιβλία", L"Κώδικας", L"Επιφάνεια εργασίας",
+    L"Μονάδα δίσκου", L"Σύννεφο", L"Αστέρι", L"Καρδιά"}};
+// Bulgarian
+static const Strings kBg = {
+    L"Всички програми", L"Назад", L"Още резултати", L"Програми",
+    L"Последни", L"Този компютър", L"Контролен панел", L"Настройки",
+    L"Изпълнение...", L"Изключване", L"Смяна на потребителя", L"Излизане",
+    L"Заключване", L"Рестартиране", L"Заспиване", L"Хибернация",
+    L"Добавяне към менюто „Старт“", L"Премахване от менюто „Старт“",
+    L"Премахване от този списък", L"Няма резултати.",
+    L"Настройки", L"Файлове", L"Нагоре", L"Надолу",
+    L"Тук ще са вашите приложения.", L"Десен бутон → Добавяне",
+    L"Търсене", L"Отваряне", L"Моите папки", L"Добавяне на папка...",
+    L"Смяна на иконата", L"Връщане", L"Изберете папка за менюто „Старт“",
+    L"Промяната не можа да бъде записана. Дискът може да е пълен или друга "
+    L"програма използва списъка.",
+    L"Windows не изпълни това действие.",
+    {L"Папка", L"Игри", L"Филми", L"Музика", L"Снимки", L"Работа", L"Училище",
+    L"Книги", L"Код", L"Работен плот", L"Устройство", L"Облак", L"Звезда",
+    L"Сърце"}};
+// Croatian
+static const Strings kHr = {
+    L"Svi programi", L"Natrag", L"Prikaži više rezultata", L"Programi",
+    L"Nedavne stavke", L"Ovaj PC", L"Upravljačka ploča", L"Postavke",
+    L"Pokreni...", L"Isključi", L"Promijeni korisnika", L"Odjavi se",
+    L"Zaključaj", L"Ponovno pokreni", L"Stanje mirovanja", L"Hibernacija",
+    L"Dodaj u izbornik Start", L"Ukloni iz izbornika Start",
+    L"Ukloni s ovog popisa", L"Nema rezultata.",
+    L"Postavke", L"Datoteke", L"Pomakni gore", L"Pomakni dolje",
+    L"Ovdje idu vaše aplikacije.", L"Desni klik na aplikaciju → Dodaj",
+    L"Traži", L"Otvori", L"Moje mape", L"Dodaj mapu...", L"Promijeni ikonu",
+    L"Vrati", L"Odaberite mapu za izbornik Start",
+    L"Promjenu nije bilo moguće spremiti. Disk je možda pun ili drugi "
+    L"program koristi popis.",
+    L"Windows nije izvršio ovu radnju.",
+    {L"Mapa", L"Igre", L"Filmovi", L"Glazba", L"Fotografije", L"Posao", L"Škola",
+    L"Knjige", L"Kôd", L"Radna površina", L"Pogon", L"Oblak", L"Zvijezda",
+    L"Srce"}};
+// Indonesian
+static const Strings kId = {
+    L"Semua Program", L"Kembali", L"Lihat hasil lainnya", L"Program",
+    L"Item terbaru", L"PC Ini", L"Panel Kontrol", L"Pengaturan", L"Jalankan...",
+    L"Matikan", L"Ganti pengguna", L"Keluar", L"Kunci", L"Mulai ulang",
+    L"Tidur", L"Hibernasi", L"Tambahkan ke menu Mulai",
+    L"Hapus dari menu Mulai", L"Hapus dari daftar ini",
+    L"Tidak ada item yang cocok.", L"Pengaturan", L"File", L"Pindah ke atas",
+    L"Pindah ke bawah", L"Aplikasi Anda ada di sini.",
+    L"Klik kanan aplikasi → Tambahkan", L"Cari", L"Buka", L"Folder saya",
+    L"Tambahkan folder...", L"Ubah ikon", L"Kembalikan",
+    L"Pilih folder untuk menu Mulai",
+    L"Perubahan tidak dapat disimpan. Disk mungkin penuh, atau program lain "
+    L"sedang menggunakan daftar ini.",
+    L"Windows tidak melakukan tindakan ini.",
+    {L"Folder", L"Game", L"Film", L"Musik", L"Foto", L"Kerja", L"Sekolah",
+    L"Buku", L"Kode", L"Desktop", L"Drive", L"Cloud", L"Bintang", L"Hati"}};
+// Vietnamese
+static const Strings kVi = {
+    L"Tất cả chương trình", L"Quay lại", L"Xem thêm kết quả", L"Chương trình",
+    L"Mục gần đây", L"PC này", L"Pa-nen Điều khiển", L"Cài đặt", L"Chạy...",
+    L"Tắt máy", L"Chuyển người dùng", L"Đăng xuất", L"Khóa", L"Khởi động lại",
+    L"Ngủ", L"Ngủ đông", L"Thêm vào menu Bắt đầu", L"Xóa khỏi menu Bắt đầu",
+    L"Xóa khỏi danh sách này", L"Không có mục nào khớp.", L"Cài đặt", L"Tệp",
+    L"Chuyển lên", L"Chuyển xuống", L"Ứng dụng của bạn ở đây.",
+    L"Nhấp phải vào ứng dụng → Thêm", L"Tìm kiếm", L"Mở",
+    L"Thư mục của tôi", L"Thêm thư mục...", L"Đổi biểu tượng", L"Đưa trở lại",
+    L"Chọn một thư mục cho menu Bắt đầu",
+    L"Không thể lưu thay đổi. Có thể ổ đĩa đã đầy hoặc chương trình khác "
+    L"đang dùng danh sách.",
+    L"Windows đã không thực hiện việc này.",
+    {L"Thư mục", L"Trò chơi", L"Phim", L"Nhạc", L"Ảnh", L"Công việc",
+    L"Trường học", L"Sách", L"Mã", L"Màn hình nền", L"Ổ đĩa", L"Đám mây",
+    L"Ngôi sao", L"Trái tim"}};
+// Chinese (Simplified)
+static const Strings kZhCn = {
+    L"所有程序", L"返回", L"查看更多结果", L"程序", L"最近使用的项目",
+    L"此电脑", L"控制面板", L"设置", L"运行...", L"关机", L"切换用户", L"注销",
+    L"锁定", L"重启", L"睡眠", L"休眠", L"添加到“开始”菜单",
+    L"从“开始”菜单中删除", L"从此列表中删除", L"没有与搜索匹配的项目。",
+    L"设置", L"文件", L"上移", L"下移", L"这里显示你的应用。",
+    L"右键单击应用 → 添加", L"搜索", L"打开", L"我的文件夹", L"添加文件夹...",
+    L"更改图标", L"恢复", L"为“开始”菜单选择文件夹",
+    L"无法保存更改。磁盘可能已满，或者其他程序正在使用此列表。",
+    L"Windows 未执行此操作。",
+    {L"文件夹", L"游戏", L"电影", L"音乐", L"照片", L"工作", L"学校", L"书籍",
+    L"代码", L"桌面", L"驱动器", L"云", L"星形", L"心形"}};
+// Chinese (Traditional)
+static const Strings kZhTw = {
+    L"所有程式", L"返回", L"查看更多結果", L"程式", L"最近使用的項目", L"本機",
+    L"控制台", L"設定", L"執行...", L"關機", L"切換使用者", L"登出", L"鎖定",
+    L"重新啟動", L"睡眠", L"休眠", L"新增至 [開始] 功能表",
+    L"從 [開始] 功能表移除", L"從此清單移除", L"沒有符合搜尋的項目。", L"設定",
+    L"檔案", L"上移", L"下移", L"這裡會顯示您的應用程式。",
+    L"以滑鼠右鍵按一下應用程式 → 新增", L"搜尋", L"開啟", L"我的資料夾",
+    L"新增資料夾...", L"變更圖示", L"還原", L"選擇 [開始] 功能表的資料夾",
+    L"無法儲存變更。磁碟可能已滿，或其他程式正在使用此清單。",
+    L"Windows 未執行此動作。",
+    {L"資料夾", L"遊戲", L"電影", L"音樂", L"相片", L"工作", L"學校", L"書籍",
+    L"程式碼", L"桌面", L"磁碟機", L"雲端", L"星形", L"心形"}};
+// Japanese
+static const Strings kJa = {
+    L"すべてのプログラム", L"戻る", L"検索結果の続きを表示", L"プログラム",
+    L"最近使った項目", L"PC", L"コントロール パネル", L"設定", L"実行...",
+    L"シャットダウン", L"ユーザーの切り替え", L"サインアウト", L"ロック",
+    L"再起動", L"スリープ", L"休止状態", L"スタート メニューに追加",
+    L"スタート メニューから削除", L"この一覧から削除",
+    L"一致する項目はありません。", L"設定", L"ファイル", L"上へ移動",
+    L"下へ移動", L"ここにアプリが表示されます。", L"アプリを右クリック → 追加",
+    L"検索", L"開く", L"マイ フォルダー", L"フォルダーの追加...",
+    L"アイコンの変更", L"元に戻す",
+    L"スタート メニューに追加するフォルダーを選択",
+    L"変更を保存できませんでした。ディスクの空き容量がないか、別のプログラム"
+    L"が一覧を使用している可能性があります。",
+    L"Windows はこの操作を実行しませんでした。",
+    {L"フォルダー", L"ゲーム", L"映画", L"音楽", L"写真", L"仕事", L"学校",
+    L"本", L"コード", L"デスクトップ", L"ドライブ", L"クラウド", L"星",
+    L"ハート"}};
+// Korean
+static const Strings kKo = {
+    L"모든 프로그램", L"뒤로", L"결과 더 보기", L"프로그램", L"최근 항목",
+    L"내 PC", L"제어판", L"설정", L"실행...", L"시스템 종료", L"사용자 전환",
+    L"로그아웃", L"잠금", L"다시 시작", L"절전", L"최대 절전 모드",
+    L"시작 메뉴에 추가", L"시작 메뉴에서 제거", L"이 목록에서 제거",
+    L"검색과 일치하는 항목이 없습니다.", L"설정", L"파일", L"위로 이동",
+    L"아래로 이동", L"여기에 내 앱이 표시됩니다.",
+    L"앱을 마우스 오른쪽 클릭 → 추가", L"검색", L"열기", L"내 폴더",
+    L"폴더 추가...", L"아이콘 변경", L"되돌리기", L"시작 메뉴에 넣을 폴더 선택",
+    L"변경 내용을 저장할 수 없습니다. 디스크가 가득 찼거나 다른 프로그램이 "
+    L"목록을 사용 중일 수 있습니다.",
+    L"Windows에서 이 작업을 수행하지 않았습니다.",
+    {L"폴더", L"게임", L"영화", L"음악", L"사진", L"업무", L"학교", L"책",
+    L"코드", L"바탕 화면", L"드라이브", L"클라우드", L"별", L"하트"}};
+// clang-format on
+
+// What Windows itself is shown in; English for everything not listed here.
+static const Strings* StringsFor(LANGID id) {
+    switch (PRIMARYLANGID(id)) {
+        case LANG_GERMAN:
+            return &kDE;
+        case LANG_PORTUGUESE:
+            return SUBLANGID(id) == SUBLANG_PORTUGUESE ? &kPtPt : &kPtBr;
+        case LANG_CHINESE:
+            return SUBLANGID(id) == SUBLANG_CHINESE_SIMPLIFIED ||
+                           SUBLANGID(id) == SUBLANG_CHINESE_SINGAPORE
+                       ? &kZhCn
+                       : &kZhTw;
+        case LANG_CROATIAN:  // the same number as Serbian and Bosnian
+            return id == MAKELANGID(LANG_CROATIAN, SUBLANG_CROATIAN_CROATIA)
+                       ? &kHr
+                       : &kEN;
+        case LANG_SPANISH:
+            return &kEs;
+        case LANG_FRENCH:
+            return &kFr;
+        case LANG_ITALIAN:
+            return &kIt;
+        case LANG_DUTCH:
+            return &kNl;
+        case LANG_POLISH:
+            return &kPl;
+        case LANG_TURKISH:
+            return &kTr;
+        case LANG_RUSSIAN:
+            return &kRu;
+        case LANG_UKRAINIAN:
+            return &kUk;
+        case LANG_CZECH:
+            return &kCs;
+        case LANG_SLOVAK:
+            return &kSk;
+        case LANG_SWEDISH:
+            return &kSv;
+        case LANG_DANISH:
+            return &kDa;
+        case LANG_NORWEGIAN:
+            return &kNb;
+        case LANG_FINNISH:
+            return &kFi;
+        case LANG_HUNGARIAN:
+            return &kHu;
+        case LANG_ROMANIAN:
+            return &kRo;
+        case LANG_GREEK:
+            return &kEl;
+        case LANG_BULGARIAN:
+            return &kBg;
+        case LANG_INDONESIAN:
+            return &kId;
+        case LANG_VIETNAMESE:
+            return &kVi;
+        case LANG_JAPANESE:
+            return &kJa;
+        case LANG_KOREAN:
+            return &kKo;
+    }
+    return &kEN;
+}
+
 static const Strings* S = &kEN;
-static bool g_englishUi = true;  // S is also English for all other languages
+static bool g_englishUi =
+    true;  // S is also English for languages without texts
 
 // ----------------------------------------------------------------------------
 // Small helpers
@@ -1949,7 +2544,9 @@ static void BuildTree(Data& data) {
 
 // Size of the app icons in the left column.
 static float AppIconSize() {
-    return g_set.design == DS_GRID ? 40.0f : 32.0f;
+    if (g_set.design == DS_GRID)
+        return g_set.smallIcons ? 32.0f : 40.0f;
+    return g_set.smallIcons ? 24.0f : 32.0f;
 }
 
 static void LoadSettingsOnce();
@@ -2856,6 +3453,9 @@ static void RequestRefresh(bool opening = false) {
     g_fmtGlyph10, g_fmtGlyph14;
 static std::wstring g_glyphFont = L"Segoe Fluent Icons";
 
+// So that Chinese and Japanese get their own forms of the shared characters
+static wchar_t g_locale[LOCALE_NAME_MAX_LENGTH] = L"";
+
 static CP<IDWriteTextFormat> MakeFormat(const wchar_t* family,
                                         float size,
                                         DWRITE_FONT_WEIGHT weight,
@@ -2864,7 +3464,7 @@ static CP<IDWriteTextFormat> MakeFormat(const wchar_t* family,
     CP<IDWriteTextFormat> f;
     if (FAILED(g_dw->CreateTextFormat(
             family, nullptr, weight, DWRITE_FONT_STYLE_NORMAL,
-            DWRITE_FONT_STRETCH_NORMAL, size, L"", f.put())))
+            DWRITE_FONT_STRETCH_NORMAL, size, g_locale, f.put())))
         return f;
     f->SetTextAlignment(align);
     f->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
@@ -3107,6 +3707,11 @@ struct Surface {
         if (!paintDC)
             ReleaseDC(hwnd, dc);
     }
+    // Shows once more what was drawn last.
+    void Again(HDC dc) {
+        if (mem)
+            BitBlt(dc, 0, 0, (int)w, (int)h, mem, 0, 0, SRCCOPY);
+    }
     void Release() {
         decltype(bmps)().swap(bmps);  // clear() would keep some of the memory
         br.reset();
@@ -3260,13 +3865,17 @@ struct Surface {
 static const int kPanes = 4;
 [[clang::no_destroy]] static Surface g_sMain, g_sPopup, g_sTip, g_sPane[kPanes];
 
-// The menu is on its way from behind the taskbar (see StartSlide).
+// The menu is just opening or closing (see StartMove).
 static struct {
     bool on = false;
+    bool closing = false;
+    bool slide = false, fade = false;
+    float done = 1;  // how far it is open
+    float from = 0;  // where it began
     std::chrono::steady_clock::time_point start;
     int edge = 0;  // of the taskbar
     int frames = 0;
-} g_slide;
+} g_move;
 
 // Applies Windows 11 window styling (rounded corners, border) and the
 // background effect. The DWM "system backdrop" only works for windows with a
@@ -3319,6 +3928,29 @@ static float TintAmount() {
     return a;
 }
 
+// Without the transparency effects of Windows there is no blur, and the glass
+// would be black. They can be switched off in the settings of Windows, and the
+// energy saver does it as well.
+static bool TransparencyOn() {
+    namespace VM = ABI::Windows::UI::ViewManagement;
+    HSTRING_HEADER header;
+    HSTRING cls;
+    CP<IInspectable> object;
+    CP<VM::IUISettings4> settings;
+    boolean on = TRUE;
+    if (SUCCEEDED(WindowsCreateStringReference(
+            RuntimeClass_Windows_UI_ViewManagement_UISettings,
+            ARRAYSIZE(RuntimeClass_Windows_UI_ViewManagement_UISettings) - 1,
+            &header, &cls)) &&
+        SUCCEEDED(RoActivateInstance(cls, object.put())) &&
+        SUCCEEDED(object->QueryInterface(__uuidof(VM::IUISettings4),
+                                         (void**)settings.put())))
+        settings->get_AdvancedEffectsEnabled(&on);
+    return on;
+}
+
+static bool g_transparency = true;  // as it was when the menu opened
+
 enum WinKind { WK_MAIN, WK_PANE, WK_POPUP };
 
 static void StyleWindow(HWND h, WinKind kind) {
@@ -3350,8 +3982,9 @@ static void StyleWindow(HWND h, WinKind kind) {
     // the whole rectangle
     if (kind == WK_MAIN)
         SetClassLongPtrW(h, GCL_STYLE, overlay ? 0 : CS_DROPSHADOW);
-    if (overlay || g_set.backdrop == BD_SOLID || g_set.backdrop == BD_CLEAR ||
-        (g_set.backdrop == BD_LIQUID && kind != WK_POPUP)) {
+    const bool own = g_set.backdrop == BD_CLEAR ||
+                     (g_set.backdrop == BD_LIQUID && kind != WK_POPUP);
+    if (overlay || g_set.backdrop == BD_SOLID || own || !g_transparency) {
         // no effect by DWM; liquid glass draws what is behind it itself (see
         // BuildGlass)
         MARGINS m = {0, 0, 0, 0};
@@ -3359,7 +3992,7 @@ static void StyleWindow(HWND h, WinKind kind) {
         SetAccent(h, 0 /* ACCENT_DISABLED */, 0);
         if (overlay)
             return;
-        if (g_set.backdrop == BD_SOLID)
+        if (!own)
             g_effectOk = false;
         if (g_set.backdrop == BD_CLEAR)
             g_effectOk = SUCCEEDED(clear);
@@ -3700,7 +4333,7 @@ static void PaintBackground(Surface& s) {
     }
     s.rt->Clear(ContentBackground(s));
     RECT rc = s.place;
-    if (!g_slide.on)
+    if (!g_move.on)
         GetWindowRect(s.hwnd, &rc);
     float w = (rc.right - rc.left) / g_scale,
           h = (rc.bottom - rc.top) / g_scale;
@@ -4001,6 +4634,19 @@ static void DoPower(int a) {
 static HWND g_main, g_pic, g_popup;
 static HWND g_tip, g_pane[kPanes];
 
+// While the menu closes it can still be seen, but it is no longer there for
+// anything else.
+static bool MenuOpen() {
+    return IsWindowVisible(g_main) && !g_move.closing;
+}
+
+// How much of the menu can be seen while it fades
+static BYTE Alpha() {
+    return g_move.on && g_move.fade
+               ? (BYTE)std::lround(std::clamp(g_move.done, 0.0f, 1.0f) * 255)
+               : 255;
+}
+
 enum Mode { MODE_MAIN, MODE_ALL, MODE_SEARCH };
 enum Zone {
     Z_NONE,
@@ -4061,7 +4707,17 @@ static bool g_pressHeld =
 static ULONGLONG g_holdFocusUntil =
     0;  // ignore focus loss until then (the menu has just opened)
 static bool g_tracking = false;
-static LPARAM g_mouseAt = -1;  // last position of the mouse in the menu
+static LPARAM g_mouseAt = -1;     // last position of the mouse in the menu
+static bool g_firstMove = false;  // none since the menu was opened
+
+// "All Programs" can open by itself when the mouse rests on it.
+static const int kAllTimer = 6;
+static enum {
+    ALL_READY,
+    ALL_WAITS,  // the mouse is there, the timer runs
+    ALL_DONE    // not again before the mouse has left
+} g_allHover = ALL_READY;
+static ULONGLONG g_allOpened = 0;  // when it did
 static bool g_dragScroll = false;
 // Dragging in the left list: pressed on row g_dragFrom; once the mouse has
 // moved a few pixels it becomes a drag, and the row is shown at place g_dragTo
@@ -4207,30 +4863,54 @@ static bool MouseHeldOnTaskbar() {
 // The menu opens on the screen of the taskbar whose Start button was clicked,
 // and with the Windows key on the screen of the main taskbar.
 static HWND g_clickedTaskbar;
+static HWND MenuTaskbar() {
+    return IsWindow(g_clickedTaskbar) ? g_clickedTaskbar : MainTaskbar();
+}
 static HMONITOR MenuMonitor() {
-    HWND bar = IsWindow(g_clickedTaskbar) ? g_clickedTaskbar : MainTaskbar();
+    HWND bar = MenuTaskbar();
     return bar ? MonitorFromWindow(bar, MONITOR_DEFAULTTOPRIMARY)
                : MonitorFromPoint(POINT{0, 0}, MONITOR_DEFAULTTOPRIMARY);
+}
+
+// The side of the screen where the taskbar is.
+enum Side { SIDE_BOTTOM, SIDE_TOP, SIDE_LEFT, SIDE_RIGHT };
+
+static Side SideOf(const RECT& bar, const RECT& screen) {
+    const bool first = bar.bottom - bar.top > bar.right - bar.left
+                           ? bar.left + bar.right < screen.left + screen.right
+                           : bar.top + bar.bottom < screen.top + screen.bottom;
+    if (bar.bottom - bar.top > bar.right - bar.left)
+        return first ? SIDE_LEFT : SIDE_RIGHT;
+    return first ? SIDE_TOP : SIDE_BOTTOM;
 }
 
 // The screen of the menu. A taskbar that hides itself takes no room, but it
 // comes back as soon as the mouse is there, and the menu must not be in its
 // way.
-static MONITORINFO MenuScreen() {
+static MONITORINFO MenuScreen(Side* where = nullptr) {
     MONITORINFO mi{sizeof(mi)};
     GetMonitorInfoW(MenuMonitor(), &mi);
-    APPBARDATA state{sizeof(state)};
-    RECT bar;
-    HWND h = IsWindow(g_clickedTaskbar) ? g_clickedTaskbar : MainTaskbar();
-    if (h && GetWindowRect(h, &bar) &&
-        (SHAppBarMessage(ABM_GETSTATE, &state) & ABS_AUTOHIDE)) {
-        const LONG height = bar.bottom - bar.top;
-        if (bar.top + bar.bottom < mi.rcMonitor.top + mi.rcMonitor.bottom)
-            mi.rcWork.top = std::max(mi.rcWork.top, mi.rcMonitor.top + height);
-        else
-            mi.rcWork.bottom =
-                std::min(mi.rcWork.bottom, mi.rcMonitor.bottom - height);
+    RECT &work = mi.rcWork, &all = mi.rcMonitor, bar;
+    Side side = work.top > all.top ? SIDE_TOP : SIDE_BOTTOM;
+    HWND h = MenuTaskbar();
+    if (h && GetWindowRect(h, &bar)) {
+        side = SideOf(bar, all);
+        APPBARDATA state{sizeof(state)};
+        if (SHAppBarMessage(ABM_GETSTATE, &state) & ABS_AUTOHIDE) {
+            const LONG width = bar.right - bar.left,
+                       height = bar.bottom - bar.top;
+            if (side == SIDE_TOP)
+                work.top = std::max(work.top, all.top + height);
+            else if (side == SIDE_LEFT)
+                work.left = std::max(work.left, all.left + width);
+            else if (side == SIDE_RIGHT)
+                work.right = std::min(work.right, all.right - width);
+            else
+                work.bottom = std::min(work.bottom, all.bottom - height);
+        }
     }
+    if (where)
+        *where = side;
     return mi;
 }
 
@@ -4276,21 +4956,13 @@ static std::vector<RightDef> g_folders;  // the added ones, if they are in a
 static const struct FolderIcon {
     const wchar_t* id;  // in folders.txt
     wchar_t glyph;
-    const wchar_t *de, *en;
-} kFolderIcons[] = {{L"", 0xE8B7, L"Ordner", L"Folder"},
-                    {L"games", 0xE7FC, L"Spiele", L"Games"},
-                    {L"movies", 0xE8B2, L"Filme", L"Movies"},
-                    {L"music", 0xEC4F, L"Musik", L"Music"},
-                    {L"photos", 0xE722, L"Fotos", L"Photos"},
-                    {L"work", 0xE821, L"Arbeit", L"Work"},
-                    {L"school", 0xE7BE, L"Schule", L"School"},
-                    {L"books", 0xE82D, L"Bücher", L"Books"},
-                    {L"code", 0xE943, L"Code", L"Code"},
-                    {L"desktop", 0xE7F4, L"Desktop", L"Desktop"},
-                    {L"drive", 0xEDA2, L"Laufwerk", L"Drive"},
-                    {L"cloud", 0xE753, L"Cloud", L"Cloud"},
-                    {L"star", 0xE734, L"Stern", L"Star"},
-                    {L"heart", 0xEB51, L"Herz", L"Heart"}};
+} kFolderIcons[] = {
+    {L"", 0xE8B7},        {L"games", 0xE7FC},  {L"movies", 0xE8B2},
+    {L"music", 0xEC4F},   {L"photos", 0xE722}, {L"work", 0xE821},
+    {L"school", 0xE7BE},  {L"books", 0xE82D},  {L"code", 0xE943},
+    {L"desktop", 0xE7F4}, {L"drive", 0xEDA2},  {L"cloud", 0xE753},
+    {L"star", 0xE734},    {L"heart", 0xEB51}};
+static_assert(std::size(kFolderIcons) == std::size(Strings{}.icons));
 
 // The place in kFolderIcons for the line of an added folder
 static int FolderIconOf(const std::wstring& line) {
@@ -4525,14 +5197,17 @@ static void ComputeLayout() {
     // The common frame: 8 around everything, symbols and texts in the same
     // columns everywhere. The standard design is just this, the others only say
     // what they do differently.
-    float below = 92;       // what the menu needs besides the apps ...
-    float overhang = 36;    // ... and above itself for the picture
-    float foot = 60;        // from the last folder to the lower edge, at least
-    float folderTop = 65;   // center of the first folder: they are in line with
-                            // the apps beside
-    float folderStep = 38;  // them, only the lines separate their groups
+    float below = 92;     // what the menu needs besides the apps ...
+    float overhang = 36;  // ... and above itself for the picture
+    float foot = 60;      // from the last folder to the lower edge, at least
+    const float row = g_set.smallIcons ? 30 : 38;
+    float folderAt = 1.5f;  // center of the first folder, in rows: they are in
+                            // line with the apps beside them, only the lines
+                            // separate their groups
     float folderGap = 0;
     float searchH = 30;  // also of the shutdown button beside it
+    l.pitch = l.rowH = row;
+    l.rightHalf = row / 2 - (g_set.smallIcons ? 1 : 2);
     switch (design) {
         case DS_REFINED:
             l.softLines = false;
@@ -4554,13 +5229,13 @@ static void ComputeLayout() {
             l.symbols = true;
             l.divider = 260;
             if (!picture)
-                folderTop = 27;
+                folderAt = 0.5f;
             break;
         case DS_HEADER:
             l.listTop = 54;
             l.headLine = 48;
             l.searchR = 17;
-            folderTop = 73;
+            folderAt = 0.5f;
             folderGap = 9;
             below = 98;
             foot = 12;
@@ -4569,21 +5244,22 @@ static void ComputeLayout() {
             l.w = 504;
             l.listX1 = 316;
             l.cols = 3;
-            l.rowH = 90;
-            l.pitch = 92;
+            l.rowH = g_set.smallIcons ? 74 : 90;
+            l.pitch = l.rowH + 2;
             l.rightX0 = 330;
             l.rightX1 = 496;
             break;
     }
+    const float folderTop = l.listTop + folderAt * row;
     l.treeTop = l.listTop;
     l.treeX1 = l.listX1 - 10;
     l.picX = (l.rightX0 + l.rightX1) / 2;
     if (slim || header) {  // the picture is in line with the symbols
         l.picInside = true;
-        l.picD = 34;
+        l.picD = header ? 34 : row - 4;
         if (header)
             l.picX = l.listX0 + 25;
-        l.picY = header ? 25.0f : 27.0f;
+        l.picY = header ? 25 : l.listTop + row / 2;
         overhang = 8;
     }
 
@@ -4608,7 +5284,7 @@ static void ComputeLayout() {
                     groups++;
             }
             l.rightCY.push_back(cy);
-            cy += folderStep;
+            cy += row;
         }
         // No room for all of them? Then the added folders share an entry.
         if (flyout || l.rightCY.size() == g_right.size() ||
@@ -4631,7 +5307,7 @@ static void ComputeLayout() {
                     std::max(1, (int)((workH - overhang - below) / l.pitch)));
     const float listEnd = l.listTop + l.pitch * rows + gap;
 
-    const float pad = l.listX0, allH = 34,
+    const float pad = l.listX0, allH = row - (g_set.smallIcons ? 0 : 4),
                 line = l.softLines
                            ? 2
                            : 0;  // room for the line above "All Programs"
@@ -4672,7 +5348,7 @@ static void ComputeLayout() {
     // row is left out between them.
     if (header && groups > 0) {
         float share = (columns - rightBottom) / groups;
-        if (share > 50)
+        if (share > row + 12)
             share = l.pitch - folderGap;
         float move = 0;
         for (size_t i = 0, group = 0; i < l.rightCY.size(); i++) {
@@ -5409,14 +6085,14 @@ static void ClosePopup() {
 }
 
 static void ShowTip(const std::wstring& text, float cy);
-static void EndSlide();
+static void EndMove();
 
 static void OpenPopup(int kind,
                       std::vector<PopItem> items,
                       RECT anchor,
                       bool rightOf,
                       bool onPurpose) {
-    EndSlide();
+    EndMove();
     ShowTip(L"", 0);
     if (g_press.window == g_popup)  // its rows are others now
         g_press = {};
@@ -5484,7 +6160,7 @@ static RECT PicPlace(const RECT& menu) {
 }
 
 static void RenderPic() {
-    if (!g_pic || !IsWindowVisible(g_main) || lay.picInside)
+    if (!g_pic || !MenuOpen() || lay.picInside)
         return;
     int sz = (int)std::ceil(kPicWin * g_scale);
     const float picD = PicSize();
@@ -5596,7 +6272,7 @@ static void RenderPic() {
     POINT pos = {rc.left, rc.top};
     SIZE size = {sz, sz};
     POINT src = {0, 0};
-    BLENDFUNCTION bf = {AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
+    BLENDFUNCTION bf = {AC_SRC_OVER, 0, Alpha(), AC_SRC_ALPHA};
     UpdateLayeredWindow(g_pic, screen, &pos, &size, mem, &src, 0, &bf,
                         ULW_ALPHA);
     SelectObject(mem, old);
@@ -5986,7 +6662,7 @@ static void PaintApps(Surface& s) {
                    g_dragFrom);
     }
     const int count = (int)own.size();
-    const float size = AppIconSize(), inset = 9, space = 11;
+    const float size = AppIconSize();
     const float top = ListAreaTop(), bottom = ListAreaBottom();
     auto item = [&](int i, int k) {
         auto& r = g_left[i];
@@ -6000,15 +6676,17 @@ static void PaintApps(Surface& s) {
         }
         IconPtr icon = GetIcon(r.e.parsing, IconPx(size));
         if (lay.cols > 1) {
-            PaintAppIcon(s, icon, b.CX() - size / 2, b.y0 + 13, size, hot);
-            s.Text(r.e.name, TextFmtCenter(), b.x0 + 2, b.y0 + 58, b.x1 - 2,
-                   b.y0 + 80, AppText(hot));
+            const float below = b.y1 - (g_set.smallIcons ? 6 : 10);
+            PaintAppIcon(s, icon, b.CX() - size / 2, below - 27 - size, size,
+                         hot);
+            s.Text(r.e.name, TextFmtCenter(), b.x0 + 2, below - 22, b.x1 - 2,
+                   below, AppText(hot));
             return;
         }
-        PaintAppIcon(s, icon, b.x0 + inset, b.y0 + (lay.rowH - size) / 2, size,
+        PaintAppIcon(s, icon, b.x0 + 25 - size / 2, b.CY() - size / 2, size,
                      hot);
-        s.Text(r.e.name, TextFmt(), b.x0 + inset + size + space, b.y0 - 1,
-               b.x1 - 8, b.y1 - 1, AppText(hot));
+        s.Text(r.e.name, TextFmt(), b.x0 + 52, b.y0 - 1, b.x1 - 8, b.y1 - 1,
+               AppText(hot));
     };
     if (g_longList)
         s.rt->PushAxisAlignedClip(D2D1::RectF(0, top, lay.treeX1, bottom),
@@ -6145,6 +6823,8 @@ static D2D1_COLOR_F SysCol(int index) {
     return Col(GetRValue(c) << 16 | GetGValue(c) << 8 | GetBValue(c));
 }
 
+static POINT g_caretAt;  // the text cursor in the search box, in pixels
+
 static void PaintSearch(Surface& s) {
     const Box& b = lay.search;
     const bool beside = b.x0 > lay.listX0;  // the picture is to its left
@@ -6178,6 +6858,8 @@ static void PaintSearch(Surface& s) {
                                  l.get(), s.br.get());
         }
     }
+    g_caretAt = {(LONG)std::lround((textX + tw - shift) * g_scale),
+                 (LONG)std::lround((b.y0 + caret) * g_scale)};
     if (g_caretOn && !g_allMarked) {
         const float before =
             g_search.empty() ? 2.0f : 0.0f;  // not right at the hint
@@ -6328,7 +7010,7 @@ static void PaintPopup() {
 // ---------------------------------------------------------------------------
 // Main window: behaviour
 // ---------------------------------------------------------------------------
-static void HideMenu();
+static void HideMenu(bool atOnce = false);
 static void DismissMenu();
 static void SetMode(int m);
 
@@ -6411,7 +7093,7 @@ static void PopupPick(int i) {
         path = g_pop[i].iconParsing;
     else if (kind == POP_FOLDERS && id < (int)g_folders.size())
         path = g_folders[id].target;
-    HideMenu();
+    HideMenu(kind == POP_POWER);
     if (kind == POP_POWER)
         DoPower(id);
     else if (!path.empty())
@@ -6467,9 +7149,12 @@ static void ActivateHot(bool elevated = false) {
         case Z_LEFTBOTTOM:
             if (g_mode == MODE_MAIN)
                 SetMode(MODE_ALL);
-            else if (g_mode == MODE_ALL)
-                SetMode(MODE_MAIN);
-            else {
+            else if (g_mode == MODE_ALL) {
+                // A click that comes just after the list has opened by itself
+                // was meant to open it, not to go back.
+                if (GetTickCount64() - g_allOpened > 500)
+                    SetMode(MODE_MAIN);
+            } else {
                 std::wstring q = g_search;
                 HideMenu();
                 wchar_t enc[1024];
@@ -6511,7 +7196,7 @@ static void ActivateHot(bool elevated = false) {
                 else
                     OpenPowerMenu(true);
             } else {
-                HideMenu();
+                HideMenu(true);
                 DoPower(PA_SHUTDOWN);
             }
             return;
@@ -6520,6 +7205,8 @@ static void ActivateHot(bool elevated = false) {
 
 static void SetMode(int m) {
     g_mode = m;
+    KillTimer(g_main, kAllTimer);
+    g_allHover = g_tracking ? ALL_DONE : ALL_READY;
     g_allMarked = false;
     g_scroll = 0;
     g_hotZone = Z_NONE;
@@ -6571,14 +7258,26 @@ static void OnSearchChanged() {
 
 static bool TaskbarCentered();
 
-// Left edge of the menu: in the middle or at the left, as set in Windows. Other
-// mods move the icons away from the left without changing that setting, so then
-// the menu opens at the Start button. The main taskbar keeps an invisible
-// window at its place. On other screens only the setting counts.
+// What the user has chosen, or else the same as in Windows
+static int MenuPosition() {
+    if (g_set.position != POS_AUTO)
+        return g_set.position;
+    return TaskbarCentered() ? POS_CENTER : POS_LEFT;
+}
+
+// Left edge of the menu. Other mods move the icons away from the left without
+// changing the setting of Windows, so then the menu opens at the Start button.
+// The main taskbar keeps an invisible window at its place. On other screens
+// only the setting counts.
 static int MenuLeft(const RECT& work, int width) {
-    if (TaskbarCentered())
+    const int position = MenuPosition();
+    if (position == POS_CENTER)
         return (work.left + work.right - width) / 2;
-    HWND bar = IsWindow(g_clickedTaskbar) ? g_clickedTaskbar : MainTaskbar();
+    if (position == POS_RIGHT)
+        return work.right - width;
+    if (g_set.position == POS_LEFT)
+        return work.left;
+    HWND bar = MenuTaskbar();
     HWND start = IsTaskbar(bar, true)
                      ? FindWindowExW(bar, nullptr, L"Start", nullptr)
                      : nullptr;
@@ -6590,15 +7289,27 @@ static int MenuLeft(const RECT& work, int width) {
 }
 
 static void PlaceMenu() {
-    const MONITORINFO mi = MenuScreen();
+    Side side;
+    MenuScreen(&side);
     int w = (int)std::ceil(lay.w * g_scale),
         hgt = (int)std::ceil(lay.h * g_scale);
     const RECT area = MenuArea();
-    int x = MenuLeft(area, w);
-    int y = area.bottom - hgt;
-    // taskbar at the top?
-    if (mi.rcWork.top > mi.rcMonitor.top)
-        y = area.top + (lay.picInside ? 0 : (int)std::ceil(30 * g_scale));
+    // the picture sticks out at the top
+    const int top =
+        area.top + (lay.picInside ? 0 : (int)std::ceil(30 * g_scale));
+    int x, y = area.bottom - hgt;
+    if (side == SIDE_TOP || side == SIDE_BOTTOM) {
+        x = MenuLeft(area, w);
+        if (side == SIDE_TOP)
+            y = top;
+    } else {
+        // Beside a taskbar on the left or right, "left" means at the top.
+        const int position = MenuPosition();
+        x = side == SIDE_LEFT ? area.left : area.right - w;
+        if (position != POS_RIGHT)
+            y = position == POS_CENTER ? std::max(top, (int)(area.top + y) / 2)
+                                       : top;
+    }
     SetWindowPos(g_main, HWND_TOPMOST, x, y, w, hgt, SWP_NOACTIVATE);
     g_sMain.place = {x, y, x + w, y + hgt};
     for (int k = 0; k < (int)lay.panes.size() && k < kPanes; k++) {
@@ -6624,23 +7335,45 @@ static void ShowPanes(bool show) {
 }
 
 // ----------------------------------------------------------------------------
-// The effect "Slide". On its way the menu ends at the taskbar and gets taller
-// with every picture of the screen, so nothing is ever drawn over the taskbar.
-// Between two pictures all messages are handled as usual. A key or a click ends
-// it at once, the click does nothing else (see UiThread).
+// The effects "Slide" and "Fade". Between two pictures all messages are handled
+// as usual. A key or a click ends the movement at once, the click does nothing
+// else (see UiThread).
+// A menu that slides ends at the taskbar and gets taller with every picture of
+// the screen, so nothing is ever drawn over the taskbar.
 // ----------------------------------------------------------------------------
-static const float kSlideMs = 200;
+static const float kOpenMs = 200, kCloseMs = 130;
+
+// Windows only fades windows that have this style.
+static void AllowFade(bool on) {
+    auto set = [&](HWND h) {
+        const LONG_PTR style = GetWindowLongPtrW(h, GWL_EXSTYLE);
+        if (on != !!(style & WS_EX_LAYERED))
+            SetWindowLongPtrW(h, GWL_EXSTYLE, style ^ WS_EX_LAYERED);
+    };
+    set(g_main);
+    for (HWND p : g_pane)
+        set(p);
+}
+
+static void FadeTo() {
+    SetLayeredWindowAttributes(g_main, 0, Alpha(), LWA_ALPHA);
+    for (HWND p : g_pane)
+        SetLayeredWindowAttributes(p, 0, Alpha(), LWA_ALPHA);
+    BLENDFUNCTION bf = {AC_SRC_OVER, 0, Alpha(), AC_SRC_ALPHA};
+    UpdateLayeredWindow(g_pic, nullptr, nullptr, nullptr, nullptr, nullptr, 0,
+                        &bf, ULW_ALPHA);
+}
 
 static void SlideTo(float done) {
     const int down =
-        (int)std::lround((1 - done) * (g_slide.edge - g_sMain.place.top));
+        (int)std::lround((1 - done) * (g_move.edge - g_sMain.place.top));
     // All windows move at the same moment, or the panes of the design "split"
     // would fall behind.
     HDWP all = BeginDeferWindowPos(kPanes + 2);
     auto move = [&](HWND h, HWND above, RECT r, bool whole) {
         OffsetRect(&r, 0, down);
-        const bool show = (whole ? r.bottom : r.top + 1) <= g_slide.edge;
-        const LONG end = std::min(r.bottom, (LONG)g_slide.edge);
+        const bool show = (whole ? r.bottom : r.top + 1) <= g_move.edge;
+        const LONG end = std::min(r.bottom, (LONG)g_move.edge);
         if (all)
             all = DeferWindowPos(all, h, above, r.left, r.top, r.right - r.left,
                                  std::max(1L, end - r.top),
@@ -6671,52 +7404,115 @@ static void ShowPic() {
     RenderPic();
 }
 
-static bool StartSlide() {
-    const MONITORINFO mi = MenuScreen();
-    if (!g_set.slide || !WindowsAnimates() ||
-        mi.rcWork.top > mi.rcMonitor.top)  // the taskbar is at the top
+static void MoveTo(float done) {
+    g_move.done = done;
+    if (g_move.slide)
+        SlideTo(done);
+    else
+        FadeTo();
+}
+
+static bool StartMove(bool closing) {
+    Side side;
+    const MONITORINFO mi = MenuScreen(&side);
+    const float from = !closing ? 0 : g_move.on ? g_move.done : 1;
+    g_move = {};
+    if (!(g_set.slide || g_set.fade) || !WindowsAnimates() ||
+        g_inModal)  // the loop of another menu would not move this one
         return false;
-    g_slide = {true, std::chrono::steady_clock::now(), mi.rcWork.bottom, 0};
-    SlideTo(0.1f);
+    g_move.on = true;
+    g_move.closing = closing;
+    // it only slides up, beside the other sides it fades
+    g_move.slide = g_set.slide && side == SIDE_BOTTOM;
+    g_move.fade = !g_move.slide;
+    g_move.from = from;
+    g_move.start = std::chrono::steady_clock::now();
+    g_move.edge = mi.rcWork.bottom;
     return true;
 }
 
-static void EndSlide() {
-    if (!std::exchange(g_slide.on, false))
+// ----------------------------------------------------------------------------
+// Windows puts the taskbar behind a program in full screen, and brings it to
+// the front while its own Start menu or search is open. The taskbar learns
+// about the search through this message, and here it is told the same about the
+// menu. The message is not documented. If a Windows update changes it, the
+// taskbar stays behind the program.
+// ----------------------------------------------------------------------------
+static const UINT kSearchVisible = WM_USER + 0x1D1;  // lParam = the monitor
+static bool g_taskbarCalled = false;
+
+static void CallTaskbar() {
+    HWND bar = MenuTaskbar(), main = MainTaskbar();
+    if (!bar || !main ||
+        (GetWindowLongPtrW(bar, GWL_EXSTYLE) & WS_EX_TOPMOST) ||
+        !FindWindowExW(main, nullptr,
+                       L"Windows.UI.Composition.DesktopWindowContentBridge",
+                       nullptr))  // only the taskbar of Windows 11 has it
+        return;  // it is in front already, or does not know the message
+    g_taskbarCalled =
+        PostMessageW(main, kSearchVisible, TRUE, (LPARAM)MenuMonitor());
+}
+
+static void DismissTaskbar() {
+    if (std::exchange(g_taskbarCalled, false))
+        PostMessageW(MainTaskbar(), kSearchVisible, FALSE, 0);
+}
+
+static void HideWindows() {
+    g_move = {};
+    ShowWindow(g_pic, SW_HIDE);
+    ShowWindow(g_main, SW_HIDE);
+    ShowPanes(false);
+    if (!g_pressHeld)  // otherwise the click on the taskbar would miss it
+        DismissTaskbar();
+}
+
+static void EndMove() {
+    if (!g_move.on)
         return;
+    if (g_move.closing) {
+        HideWindows();
+        return;
+    }
+    const bool fade = g_move.fade;
+    g_move = {};
     PlaceMenu();
     ShowPanes(true);
     ShowPic();
+    if (fade)
+        FadeTo();
     Invalidate();
     UpdateWindow(g_main);
 }
 
-static void StepSlide() {
+static void StepMove() {
     if (FAILED(DwmFlush()))  // waits for the next picture of the screen
         Sleep(10);
-    if (!g_slide.frames++)
-        g_slide.start = std::chrono::steady_clock::now();
+    if (!g_move.frames++)
+        g_move.start = std::chrono::steady_clock::now();
     const float t = std::chrono::duration<float, std::milli>(
-                        std::chrono::steady_clock::now() - g_slide.start)
+                        std::chrono::steady_clock::now() - g_move.start)
                         .count() /
-                    kSlideMs;
+                    (g_move.closing ? kCloseMs : kOpenMs);
     if (t < 1) {
-        SlideTo(1 - 0.9f * (1 - t) * (1 - t) * (1 - t));
+        MoveTo(g_move.closing ? g_move.from * (1 - t * t)
+                              : 1 - 0.9f * (1 - t) * (1 - t) * (1 - t));
         return;
     }
-    EndSlide();
-    Wh_Log(L"Slide: %d pictures", g_slide.frames);
+    Wh_Log(L"%s: %d pictures", g_move.closing ? L"Closed" : L"Opened",
+           g_move.frames);
+    EndMove();
 }
 
 // The list changed while the menu is open: it may need more or less room.
 static void Relayout() {
-    EndSlide();
+    EndMove();
     float oldH = lay.h;
     ComputeLayout();
     BuildLeft();
     if (g_mode == MODE_ALL)
         BuildAllRows();
-    if (lay.h != oldH && IsWindowVisible(g_main)) {
+    if (lay.h != oldH && MenuOpen()) {
         PlaceMenu();
         RenderPic();
     }
@@ -6940,7 +7736,7 @@ static void ShowContextMenu(int x, int y) {
         ici.lpVerbW = MAKEINTRESOURCEW(cmd - ID_FIRST);
         ici.nShow = SW_SHOWNORMAL;
         ici.ptInvoke = {x, y};
-        HideMenu();
+        HideMenu(true);  // the command may keep this thread busy
         cm->InvokeCommand((CMINVOKECOMMANDINFO*)&ici);
     }
     DestroyMenu(menu);
@@ -7104,8 +7900,7 @@ static void ShowFolderMenu(int idx, int x, int y, bool flyout = false) {
             HMENU icons = CreatePopupMenu();
             for (int i = 0; i < (int)std::size(kFolderIcons); i++) {
                 auto& k = kFolderIcons[i];
-                AppendMenuW(icons, MF_STRING, ID_ICON + i,
-                            S == &kDE ? k.de : k.en);
+                AppendMenuW(icons, MF_STRING, ID_ICON + i, S->icons[i]);
                 if (HBITMAP picture = MenuGlyph(k.glyph)) {
                     pictures.push_back(picture);
                     MENUITEMINFOW info{sizeof(info), MIIM_BITMAP};
@@ -7180,7 +7975,7 @@ static void ShowFolderMenu(int idx, int x, int y, bool flyout = false) {
     if (!SavedOrTold(SaveFolders(lines)))
         return;
     // It stays open and shows the change, unless the menu was closed meanwhile.
-    if (flyout && IsWindowVisible(g_main)) {
+    if (flyout && MenuOpen()) {
         const bool keys = g_popByKeys;
         Relayout();
         if (OpenFolderFlyout()) {
@@ -7236,6 +8031,18 @@ static void UpdateHot(int zone, int idx, int part) {
     else if (g_popKind != POP_NONE && wanted == POP_NONE)
         SetTimer(g_main, 3, 400,
                  nullptr);  // on another entry or an empty place
+}
+
+// Called whenever the mouse has moved in the menu or left it.
+static void HoverAll(bool there) {
+    if (!there) {
+        KillTimer(g_main, kAllTimer);
+        g_allHover = ALL_READY;
+    } else if (g_set.allOnHover && g_mode == MODE_MAIN &&
+               g_allHover == ALL_READY) {
+        g_allHover = ALL_WAITS;
+        SetTimer(g_main, kAllTimer, 400, nullptr);
+    }
 }
 
 // The small menus also open by themselves when the mouse rests on their button.
@@ -7347,6 +8154,27 @@ static void ScrollWhileDragging() {
     }
 }
 
+// turns: of a mouse wheel, by one notch; at: the mouse, on the screen
+static void ScrollList(float turns, LPARAM at) {
+    if (g_mode == MODE_MAIN && !g_longList)
+        return;
+    g_scroll += turns * (g_mode != MODE_MAIN ? 3 * kSmallRow
+                         : lay.cols > 1      ? lay.pitch
+                                             : 2 * lay.pitch);
+    ClampScroll();
+    POINT pt = {GET_X_LPARAM(at), GET_Y_LPARAM(at)};
+    ScreenToClient(g_main, &pt);
+    const float x = pt.x / g_scale, y = pt.y / g_scale;
+    if (g_dragActive) {
+        g_dragTo = DragTarget(x, y);
+    } else {
+        int z, i, p;
+        HitTest(x, y, z, i, p);
+        UpdateHot(z, i, p);
+    }
+    Invalidate();
+}
+
 static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
     if (g_cm3 && (msg == WM_INITMENUPOPUP || msg == WM_DRAWITEM ||
                   msg == WM_MEASUREITEM || msg == WM_MENUCHAR)) {
@@ -7365,13 +8193,16 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             PAINTSTRUCT ps;
             BeginPaint(h, &ps);
             g_sMain.paintDC = ps.hdc;
-            PaintMain();
+            if (g_move.closing)
+                g_sMain.Again(ps.hdc);
+            else
+                PaintMain();
             g_sMain.paintDC = nullptr;
             EndPaint(h, &ps);
             return 0;
         }
         case WM_ACTIVATE:
-            if (LOWORD(wp) == WA_INACTIVE && !g_inModal) {
+            if (LOWORD(wp) == WA_INACTIVE && !g_inModal && !g_move.closing) {
                 HWND other = (HWND)lp;
                 // another window may still be about to take the focus while the
                 // menu opens
@@ -7384,7 +8215,7 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
                     g_pressHeld = MouseHeldOnTaskbar();
                     if (g_pressHeld)
                         SetTimer(g_msgWnd, kHeldTimer, 30, nullptr);
-                    if (IsWindowVisible(h))
+                    if (MenuOpen())
                         g_lostFocusTick = GetTickCount64();
                     HideMenu();
                 }
@@ -7400,7 +8231,8 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             // resting mouse must not close a small menu that was opened with
             // the keyboard.
             // Nor does it take away what the keyboard has selected.
-            const bool moved = lp != g_mouseAt;
+            const bool moved = lp != g_mouseAt,
+                       first = std::exchange(g_firstMove, false);
             g_mouseAt = lp;
             if (!moved && (g_popKind != POP_NONE || g_byKeys))
                 return 0;
@@ -7445,6 +8277,10 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             int z, i, p;
             HitTest(x, y, z, i, p);
             UpdateHot(z, i, p);
+            // The first message can be from a mouse that was there before the
+            // menu opened.
+            if (z != Z_LEFTBOTTOM || !first)
+                HoverAll(z == Z_LEFTBOTTOM);
             return 0;
         }
         case WM_CANCELMODE:
@@ -7467,6 +8303,7 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             return 0;
         case WM_MOUSELEAVE:
             g_tracking = false;
+            HoverAll(false);
             if (g_popKind == POP_NONE)
                 UpdateHot(Z_NONE, -1, 0);
             else if (g_hotZone == Z_NONE)
@@ -7566,25 +8403,24 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             return 0;
         }
         case WM_MOUSEWHEEL:
-            if (g_mode != MODE_MAIN || g_longList) {
-                const float step = g_mode != MODE_MAIN ? 3 * kSmallRow
-                                   : lay.cols > 1      ? lay.pitch
-                                                       : 2 * lay.pitch;
-                g_scroll -= GET_WHEEL_DELTA_WPARAM(wp) / 120.0f * step;
-                ClampScroll();
-                POINT pt = {GET_X_LPARAM(lp), GET_Y_LPARAM(lp)};
-                ScreenToClient(h, &pt);
-                const float x = pt.x / g_scale, y = pt.y / g_scale;
-                if (g_dragActive) {
-                    g_dragTo = DragTarget(x, y);
-                } else {
-                    int z, i, p;
-                    HitTest(x, y, z, i, p);
-                    UpdateHot(z, i, p);
-                }
-                Invalidate();
-            }
+            ScrollList(-GET_WHEEL_DELTA_WPARAM(wp) / 120.0f, lp);
             return 0;
+        // Some touchpad drivers don't turn the wheel. They look for a window
+        // with a scroll bar and send it these messages instead. So the window
+        // has that style, but Windows gets no room to draw the bar.
+        case WM_VSCROLL:
+            if (const int line = LOWORD(wp);
+                line == SB_LINEUP || line == SB_LINEDOWN)
+                ScrollList(line == SB_LINEUP ? -1 / 3.0f : 1 / 3.0f,
+                           GetMessagePos());
+            else if (line == SB_PAGEUP || line == SB_PAGEDOWN)
+                ScrollList(line == SB_PAGEUP ? -1.0f : 1.0f, GetMessagePos());
+            return 0;
+        case WM_NCCALCSIZE:
+        case WM_NCPAINT:
+            return 0;
+        case WM_NCHITTEST:
+            return HTCLIENT;
         case WM_TIMER:
             if (wp == 1) {  // caret blink
                 g_caretOn = !g_caretOn;
@@ -7610,12 +8446,28 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
                         UpdateHot(Z_NONE, -1,
                                   0);  // the mouse has left meanwhile
                 }
+            } else if (wp == kAllTimer) {
+                KillTimer(h, kAllTimer);
+                if (g_mode == MODE_MAIN && g_hotZone == Z_LEFTBOTTOM &&
+                    !g_byKeys && !g_press.window && !g_inModal) {
+                    g_allOpened = GetTickCount64();
+                    SetMode(MODE_ALL);
+                }
             } else if (wp == kGlowTimer) {
                 Invalidate();
             } else if (wp == kDragTimer) {
                 ScrollWhileDragging();
             }
             return 0;
+        case WM_IME_STARTCOMPOSITION:
+            // Chinese, Japanese and Korean are composed at the text cursor.
+            // What comes out arrives as WM_CHAR.
+            if (HIMC ime = ImmGetContext(h)) {
+                COMPOSITIONFORM form{CFS_POINT, g_caretAt, {}};
+                ImmSetCompositionWindow(ime, &form);
+                ImmReleaseContext(h, ime);
+            }
+            break;
         case WM_CHAR: {
             g_byKeys = true;
             wchar_t c = (wchar_t)wp;
@@ -7935,7 +8787,10 @@ static LRESULT CALLBACK PaneProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
                 if (h != g_pane[k])
                     continue;
                 g_sPane[k].paintDC = ps.hdc;
-                PaintPane(k);
+                if (g_move.closing)
+                    g_sPane[k].Again(ps.hdc);
+                else
+                    PaintPane(k);
                 g_sPane[k].paintDC = nullptr;
             }
             EndPaint(h, &ps);
@@ -8046,6 +8901,7 @@ static float MonitorScale(HMONITOR mon) {
 static ULONGLONG g_lastHideTick;
 
 static void StyleAll() {
+    g_transparency = TransparencyOn();
     StyleWindow(g_main, WK_MAIN);
     for (HWND p : g_pane)
         StyleWindow(p, WK_PANE);
@@ -8062,8 +8918,9 @@ static void ReleaseSurfaces() {
 }
 
 static void ShowMenu() {
-    if (IsWindowVisible(g_main))
+    if (MenuOpen())
         return;
+    EndMove();  // it may still be closing
     g_ui = CurrentData();
     // What was opened or installed since the menu was closed. The menu doesn't
     // wait for it (see TakeNewData).
@@ -8089,6 +8946,8 @@ static void ShowMenu() {
     g_hotZone = Z_NONE;
     g_hotIdx = g_pick = -1;
     g_byKeys = false;
+    g_firstMove = true;
+    g_allHover = ALL_READY;
     g_press = {};
     g_picHover = false;
     g_picHoverIcon.reset();
@@ -8096,7 +8955,7 @@ static void ShowMenu() {
     BuildLeft();
 
     PlaceMenu();
-    if (g_set.backdrop != BD_SOLID && GetTickCount64() - g_lastHideTick < 200)
+    if (g_set.backdrop != BD_SOLID && GetTickCount64() - g_lastHideTick < 400)
         DwmFlush();  // the menu itself must be gone from the screen
     RECT rc;
     GetWindowRect(g_main, &rc);
@@ -8112,14 +8971,20 @@ static void ShowMenu() {
     g_caretOn = true;
     SetTimer(g_main, 1, GetCaretBlinkTime() > 0 ? GetCaretBlinkTime() : 530,
              nullptr);
-    const bool slides = StartSlide();
-    if (!slides)
+    CallTaskbar();
+    const bool moves = StartMove(false);
+    AllowFade(g_set.fade || g_move.fade);
+    if (moves)
+        MoveTo(0.1f);
+    else if (g_set.fade)
+        FadeTo();  // Windows' animations are off
+    if (!g_move.slide)
         ShowPanes(true);
     ShowWindow(g_main, SW_SHOW);
     UpdateWindow(g_main);
     TakeForeground(g_main);
     SetFocus(g_main);
-    if (slides) {
+    if (g_move.slide) {
         RenderPic();
     } else {
         ShowPanes(true);  // taking the foreground has moved the main window up
@@ -8205,26 +9070,28 @@ static void OnLitTimer() {
     KillTimer(g_msgWnd, kLitTimer);
 }
 
-static void HideMenu() {
-    if (!IsWindowVisible(g_main))
+static void HideMenu(bool atOnce) {
+    if (!MenuOpen()) {
+        if (atOnce)
+            EndMove();
         return;
+    }
     g_press = {};
     g_dragFrom = g_dragTo = -1;
     g_dragActive = g_dragScroll = g_tracking = false;
     if (GetCapture() == g_main)
         ReleaseCapture();
     g_lastHideTick = GetTickCount64();
-    g_slide.on = false;
     ClosePopup();
     KillTimer(g_main, 1);
     KillTimer(g_main, 2);
     KillTimer(g_main, 3);
     KillTimer(g_main, kGlowTimer);
     KillTimer(g_main, kDragTimer);
+    KillTimer(g_main, kAllTimer);
     ShowTip(L"", 0);
-    ShowWindow(g_pic, SW_HIDE);
-    ShowWindow(g_main, SW_HIDE);
-    ShowPanes(false);
+    if (atOnce || !StartMove(true))
+        HideWindows();
     DropGlass();
     SwitchOffStartButton();
     g_search.clear();
@@ -8299,7 +9166,7 @@ static void TakeNewData() {
     auto fresh = CurrentData();
     if (!fresh || fresh == g_ui)
         return;
-    if (!IsWindowVisible(g_main)) {
+    if (!MenuOpen()) {
         g_ui = fresh;
         return;
     }
@@ -8327,7 +9194,7 @@ static LRESULT CALLBACK MsgProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             // ShowStartView_Hook).
             if (wp == BY_BUTTON)
                 g_buttonLit = !g_buttonLit;
-            if (IsWindowVisible(g_main)) {
+            if (MenuOpen()) {
                 DismissMenu();
                 return 0;
             }
@@ -8365,16 +9232,16 @@ static LRESULT CALLBACK MsgProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             InsertFolder(lines, *path);
             if (!SavedOrTold(SaveFolders(lines)))
                 return 0;
-            if (IsWindowVisible(g_main))
+            if (MenuOpen())
                 Relayout();
             else
                 ShowMenu();  // the user sees the new entry
-            if (IsWindowVisible(g_main) && OpenFolderFlyout())
+            if (MenuOpen() && OpenFolderFlyout())
                 HotToPopup();
             return 0;
         }
         case WM_CSM_MOREFOUND:
-            if (g_mode == MODE_SEARCH && IsWindowVisible(g_main))
+            if (g_mode == MODE_SEARCH && MenuOpen())
                 UpdateSearchRows();
             return 0;
         case WM_CSM_DATAREADY:
@@ -8384,14 +9251,13 @@ static LRESULT CALLBACK MsgProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         case WM_CSM_MENUCLOSED:
             // Another window may have taken the keyboard meanwhile. The menu
             // would not notice a click elsewhere any more.
-            if (!g_inModal && IsWindowVisible(g_main) &&
-                GetForegroundWindow() != g_main)
+            if (!g_inModal && MenuOpen() && GetForegroundWindow() != g_main)
                 HideMenu();
             TakeNewData();
             return 0;
         case WM_CSM_ICONREADY:
             g_iconNotifyPosted = false;
-            if (IsWindowVisible(g_main)) {
+            if (MenuOpen()) {
                 Invalidate();
                 if (g_popKind != POP_NONE)
                     InvalidateRect(g_popup, nullptr, FALSE);
@@ -8404,7 +9270,7 @@ static LRESULT CALLBACK MsgProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             }
             return 0;
         case WM_CSM_SETTINGS:
-            HideMenu();
+            HideMenu(true);
             LoadSettings();
             RequestRefresh();
             return 0;
@@ -8412,11 +9278,13 @@ static LRESULT CALLBACK MsgProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             if (wp == kHeldTimer && !MouseHeldOnTaskbar()) {
                 KillTimer(h, kHeldTimer);
                 g_pressHeld = false;
+                if (!MenuOpen())
+                    DismissTaskbar();
                 g_lastHideTick = GetTickCount64();
             }
-            if (wp == kReturnTimer) {
+            if (wp == kReturnTimer && !g_move.closing) {
                 KillTimer(h, kReturnTimer);
-                if (!IsWindowVisible(g_main) && InvisibleForeground())
+                if (!MenuOpen() && InvisibleForeground())
                     ReturnForeground();
             }
             if (wp == kLitTimer)
@@ -8425,8 +9293,7 @@ static LRESULT CALLBACK MsgProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
                 bool last = GetTickCount64() >= g_holdFocusUntil;
                 if (last)
                     KillTimer(h, kFocusTimer);
-                if (IsWindowVisible(g_main) &&
-                    GetForegroundWindow() != g_main &&
+                if (MenuOpen() && GetForegroundWindow() != g_main &&
                     !IsWindowVisible(g_popup) && !g_inModal) {
                     TakeForeground(g_main);
                     // Without the keyboard focus the menu cannot notice a click
@@ -8441,7 +9308,8 @@ static LRESULT CALLBACK MsgProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             return 0;
         case WM_CSM_QUIT:
             EndMenu();  // an open context menu
-            HideMenu();
+            HideMenu(true);
+            DismissTaskbar();
             PostQuitMessage(0);
             return 0;
     }
@@ -8482,8 +9350,8 @@ static DWORD WINAPI UiThread(void* ready) {
     g_msgWnd = CreateWindowExW(0, kMsgClass, L"", 0, 0, 0, 0, 0, HWND_MESSAGE,
                                nullptr, g_hInst, nullptr);
     g_main = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST, kMainClass,
-                             L"Start", WS_POPUP, 0, 0, 427, 465, nullptr,
-                             nullptr, g_hInst, nullptr);
+                             L"Start", WS_POPUP | WS_VSCROLL, 0, 0, 427, 465,
+                             nullptr, nullptr, g_hInst, nullptr);
     g_popup = CreateWindowExW(
         WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE, kPopupClass, L"",
         WS_POPUP, 0, 0, 150, 100, g_main, nullptr, g_hInst, nullptr);
@@ -8515,10 +9383,10 @@ static DWORD WINAPI UiThread(void* ready) {
     SetEvent((HANDLE)ready);
 
     MSG m;
-    UINT dropUp = 0;  // the button-up of a click that ended the slide
+    UINT dropUp = 0;  // the button-up of a click that ended the movement
     while (ok) {
-        if (g_slide.on && !PeekMessageW(&m, nullptr, 0, 0, PM_NOREMOVE)) {
-            StepSlide();
+        if (g_move.on && !PeekMessageW(&m, nullptr, 0, 0, PM_NOREMOVE)) {
+            StepMove();
             continue;
         }
         if (GetMessageW(&m, nullptr, 0, 0) <= 0)
@@ -8529,7 +9397,16 @@ static DWORD WINAPI UiThread(void* ready) {
             dropUp = 0;
             continue;
         }
-        if (g_slide.on) {
+        if (g_move.on && g_move.closing) {
+            const bool mouse = m.message >= WM_MOUSEFIRST &&
+                               m.message <= WM_MOUSELAST,
+                       key =
+                           m.message >= WM_KEYFIRST && m.message <= WM_KEYLAST;
+            if ((mouse && m.message != WM_MOUSEMOVE) || m.message == WM_KEYDOWN)
+                EndMove();  // what comes next goes to the window below
+            if (mouse || key)
+                continue;
+        } else if (g_move.slide) {
             // the menu moves, not the mouse
             if (m.message == WM_MOUSEMOVE)
                 continue;
@@ -8537,13 +9414,18 @@ static DWORD WINAPI UiThread(void* ready) {
                 // The menu jumps to its place, so another entry than the
                 // clicked one may be under the mouse now. The click does
                 // nothing else.
-                EndSlide();
+                EndMove();
                 dropUp =
                     m.message == WM_LBUTTONDOWN ? WM_LBUTTONUP : WM_RBUTTONUP;
                 continue;
             }
             if (m.message == WM_KEYDOWN || m.message == WM_MOUSEWHEEL)
-                EndSlide();
+                EndMove();
+        } else if (g_move.on &&
+                   (m.message == WM_KEYDOWN || m.message == WM_MOUSEWHEEL ||
+                    m.message == WM_LBUTTONDOWN ||
+                    m.message == WM_RBUTTONDOWN)) {
+            EndMove();  // it only fades and is at its place already
         }
         TranslateMessage(&m);
         DispatchMessageW(&m);
@@ -8600,7 +9482,9 @@ static void Stop();
 
 static bool Start() {
     LANGID lang = GetUserDefaultUILanguage();
-    S = PRIMARYLANGID(lang) == LANG_GERMAN ? &kDE : &kEN;
+    S = StringsFor(lang);
+    if (!LCIDToLocaleName(lang, g_locale, ARRAYSIZE(g_locale), 0))
+        g_locale[0] = 0;
     g_englishUi = PRIMARYLANGID(lang) == LANG_ENGLISH;
     g_scale = MonitorScale(MenuMonitor());
     g_uiReady = false;
